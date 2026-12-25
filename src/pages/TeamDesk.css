@@ -1,0 +1,379 @@
+.cc-desk {
+  --g: #111;
+  --a: #fdba31;
+  --line: #ccc;
+  --soft: #f5f5f5;
+  color-scheme: light;
+  background: #fff;
+  color: #111;
+  font: 16px/1.55 Lexend, Verdana, sans-serif;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.cc-desk *,
+.cc-desk *::before,
+.cc-desk *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.cc-desk h1,
+.cc-desk h2,
+.cc-desk h3 {
+  color: var(--g);
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+.cc-desk h1 {
+  font-size: 32px;
+  overflow-wrap: anywhere;
+}
+
+.cc-desk h2 {
+  font-size: 22px;
+}
+
+.cc-desk h3 {
+  font-size: 17px;
+}
+
+.cc-desk button,
+.cc-desk input,
+.cc-desk select,
+.cc-desk textarea {
+  font: 16px/1.4 Lexend, Verdana, sans-serif;
+  min-height: 44px;
+  border-radius: 7px;
+  border: 2px solid #555;
+  padding: 9px 12px;
+  background: #fff;
+  color: #111;
+}
+
+.cc-desk input,
+.cc-desk select,
+.cc-desk textarea {
+  width: 100%;
+}
+
+.cc-desk textarea {
+  min-height: 84px;
+}
+
+.cc-desk button {
+  cursor: pointer;
+  border-color: var(--g);
+  color: var(--g);
+  font-weight: 600;
+}
+
+.cc-desk button:hover {
+  background: var(--soft);
+}
+
+.cc-desk .p {
+  background: var(--g);
+  color: #fff;
+}
+
+.cc-desk button:disabled {
+  cursor: not-allowed;
+}
+
+.cc-desk .p:hover {
+  background: var(--a);
+  color: #111;
+}
+
+.cc-desk :focus-visible {
+  outline: 4px solid var(--a);
+  outline-offset: 2px;
+}
+
+.cc-desk label {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.cc-desk label > * {
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.cc-desk #login {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 12vh 20px 40px;
+}
+
+.cc-desk #login label {
+  margin-bottom: 16px;
+}
+
+.cc-desk #code {
+  background: var(--soft);
+  border: 2px solid var(--g);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 0 0 20px;
+}
+
+.cc-desk #code b {
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.cc-desk #app {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.cc-desk aside {
+  background: var(--soft);
+  padding: 22px 18px;
+}
+
+.cc-desk main {
+  padding: 26px max(3vw, 16px) 60px;
+  max-width: 1040px;
+}
+
+.cc-desk aside button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.cc-desk #list button,
+.cc-desk #dfres button {
+  text-align: left;
+  border-color: transparent;
+  background: none;
+  font-weight: 400;
+  color: #111;
+}
+
+.cc-desk #list button:hover,
+.cc-desk #dfres button:hover {
+  border-color: var(--g);
+}
+
+.cc-desk #list [aria-current="true"] {
+  background: #fff;
+  border-color: var(--g);
+}
+
+.cc-desk #list b,
+.cc-desk #dfres b {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.cc-desk #list {
+  margin: 18px 0;
+}
+
+@media (max-width: 760px) {
+  .cc-desk #app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cc-desk #brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin: 18px 0 28px;
+}
+
+.cc-desk #brief > div {
+  padding: 18px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+
+.cc-desk #brief > div:first-child {
+  background: var(--g);
+  color: #fff;
+  border-color: var(--g);
+}
+
+.cc-desk #brief > div:first-child h3 {
+  color: var(--a);
+}
+
+.cc-desk #brief p {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.cc-desk #brief p:last-child {
+  margin: 0;
+}
+
+.cc-desk .big {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cc-desk .flag {
+  background: var(--soft);
+  border-left: 4px solid var(--a);
+  padding: 12px 14px;
+  border-radius: 7px;
+  margin: 0 0 8px;
+}
+
+.cc-desk .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+  align-items: end;
+}
+
+.cc-desk .w {
+  grid-column: 1 / -1;
+}
+
+.cc-desk #ask li {
+  margin-bottom: 9px;
+}
+
+.cc-desk section {
+  margin-bottom: 28px;
+}
+
+.cc-desk .row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cc-desk summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--g);
+  padding: 10px 0;
+  min-height: 44px;
+}
+
+@media (max-width: 560px) {
+  .cc-desk #brief {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cc-desk #nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.cc-desk #nav button {
+  flex: 1;
+  margin: 0;
+  background: #fff;
+}
+
+.cc-desk #nav button:hover {
+  background: var(--a);
+  color: #111;
+}
+
+.cc-desk #nav button[aria-current="true"] {
+  background: var(--g);
+  color: #fff;
+}
+
+.cc-desk .org {
+  border-top: 3px solid var(--g);
+  padding: 16px 0 8px;
+  margin-top: 22px;
+}
+
+.cc-desk .org header {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cc-desk .org h3 {
+  font-size: 20px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cc-desk .per {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cc-desk .per p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cc-desk .per small {
+  font-size: 14px;
+  color: #444;
+}
+
+.cc-desk .off {
+  opacity: 0.65;
+}
+
+.cc-desk .ck {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 400;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.cc-desk .ck input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  flex: none;
+  accent-color: var(--g);
+}
+
+.cc-desk fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.cc-desk legend {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 0;
+}
+
+@media (max-width: 560px) {
+  .cc-desk .per {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-desk *,
+  .cc-desk *::before,
+  .cc-desk *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

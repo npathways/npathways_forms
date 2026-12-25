@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Clarity Compass check-in</title>
+<meta name="claude:search" content="A free five-minute check-in for students and parents before a first career guidance call. They answer questions in five short steps, read a summary of what they said, and send it on WhatsApp. White page with olive green and amber and a large compass. Also called an intake form or discovery questionnaire.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--g:#233D00;--a:#FDBA31;--line:#c9d0c0;--soft:#f3f6ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#111;font:17px/1.6 Lexend,Verdana,sans-serif;overflow-x:clip}
+h1,h2{color:var(--g);line-height:1.12;margin:0 0 16px;font-weight:700}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}
+header,main,footer{max-width:1080px;margin:auto;padding:20px max(5vw,16px)}
+header{font-weight:700;color:var(--g);font-size:19px}footer{font-size:14px;color:#444}
+button,.cta{font:600 17px/1.3 Lexend,Verdana,sans-serif;min-height:50px;padding:13px 24px;border-radius:8px;border:2px solid var(--g);cursor:pointer;text-decoration:none;display:inline-block}
+.p{background:var(--g);color:#fff}.p:hover{background:var(--a);color:#111}.s{background:#fff;color:var(--g)}.s:hover{background:var(--soft)}
+:focus-visible{outline:4px solid var(--a);outline-offset:2px}a{color:var(--g)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><header>nPathways Global</header>
+<style>
+#intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:68vh}
+#intro svg{width:100%;max-width:430px;justify-self:center}#intro p{max-width:34em}
+@media(max-width:640px){#intro{grid-template-columns:minmax(0,1fr);gap:20px}#intro svg{max-width:230px;order:-1}}
+</style>
+<main><section id="intro"><div><h1>Tell us where you are, before we talk</h1>
+<p>Clarity Compass begins with your side of the story. Answer a few questions, and your first call with us will start from what matters to you.</p>
+<p><b>This check-in and the first call are free.</b> It takes about five minutes. There are no right or wrong answers.</p>
+<button class="p" id="start">Start the check-in</button></div>
+<svg viewBox="0 0 400 400" role="img" aria-label="A compass"><circle cx="200" cy="208" r="184" fill="#dfe6d3"/><circle cx="200" cy="200" r="184" fill="#233D00"/><circle cx="200" cy="200" r="154" fill="#fff"/><g id="ticks" stroke="#233D00" stroke-width="4"></g><g font-family="Lexend,Verdana,sans-serif" font-weight="700" font-size="17" fill="#233D00" text-anchor="middle"><text x="200" y="88">Purpose</text><text x="200" y="326">Family</text><text x="104" y="206">Skills</text><text x="298" y="206">Timing</text></g><g transform="rotate(32 200 200)"><path d="M200 82 222 200H178Z" fill="#FDBA31"/><path d="M200 82 200 200H178Z" fill="#e09a0c"/><path d="M200 318 222 200H178Z" fill="#233D00"/><path d="M200 318 200 200H178Z" fill="#3d5f0f"/></g><circle cx="200" cy="200" r="13" fill="#111"/><circle cx="200" cy="200" r="5" fill="#fff"/></svg></section>
+<style>
+#wiz,#done{max-width:760px}#bar{height:10px;background:var(--soft);border-radius:5px;margin:4px 0 28px}#bar i{display:block;height:100%;background:var(--a);border-radius:5px;transition:width .3s}
+fieldset{border:0;padding:0;margin:0 0 34px}legend,.lab{font-weight:600;font-size:19px;margin-bottom:10px;padding:0;display:block}
+.o{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:8px;padding:11px 14px;margin-bottom:8px;cursor:pointer;min-height:50px}
+.o:hover{border-color:var(--g);background:var(--soft)}.o:has(:checked){border-color:var(--g);background:var(--g);color:#fff}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--a);flex:none;margin:0}
+.sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.sc .o{flex-direction:column;gap:4px;padding:10px 4px;margin:0}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:#444;margin-top:6px}
+input[type=text],textarea{width:100%;font:17px/1.5 Lexend,Verdana,sans-serif;border:2px solid #7d8772;border-radius:8px;padding:12px;background:#fff;color:#111}textarea{min-height:110px}
+.f{margin-bottom:30px}.hint{font-size:15px;color:#444;margin:-4px 0 10px}.err{color:#a11200;font-weight:600;margin:0 0 8px}
+.nav{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 30px}
+#heard{background:var(--soft);padding:22px;border-radius:8px;margin:0 0 28px}#heard p:last-child{margin-bottom:0}#heard p:first-child{margin-top:0}
+#talk li{margin-bottom:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Lexend,Verdana,sans-serif;border:2px solid var(--line);border-radius:8px;padding:16px}
+.c{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px;cursor:pointer}.c input{margin-top:4px}
+</style>
+<section id="wiz" hidden><p id="count" style="margin:0"></p><div id="bar"><i></i></div><form id="form" novalidate></form></section>
+<section id="done" hidden><h2 tabindex="-1" id="dh">This is what we heard</h2><div id="heard"></div>
+<h2>Before we speak, talk about this at home</h2><ol id="talk"></ol>
+<h2>Send this to us</h2><p>This is the message we will receive. The code at the end holds the options you selected, so that you need not repeat them.</p><pre id="msg"></pre>
+<p class="err" id="cerr" role="alert"></p>
+<label class="c"><input type="checkbox" id="ok"><span id="oktext"></span></label>
+<div class="nav"><button class="s" id="back2" type="button">Back</button><a class="cta p" id="wa" target="_blank" rel="noopener">Book my free call on WhatsApp</a><button class="s" id="copy" type="button">Copy the message</button></div>
+<p id="cst" role="status"></p><p>WhatsApp not opening? Copy the message and send it to 70106 68119.</p>
+<button class="s" id="clear" type="button">Clear my answers from this device</button></section></main>
+<footer>Your answers stay on this device until you send them to us. To see, correct or delete what you have sent, write to grievance@npathways.world.</footer>
+<script>
+{
+const Q={
+who:["Who is filling this in?",["The student","A parent or guardian","Student and parent together"]],
+stage:["Where is the student now?",["Class 9 or 10","Class 11 or 12","In college","Finished college"]],
+need:["Which one is closest to your main question?",["Choosing a stream or subjects","Choosing a course or college","Too many options, and we cannot decide","We do not know what would suit the student","Whether to study abroad","The present course does not feel right","Getting ready for a job"]],
+why:["Why are you looking at this now?",["Results or admissions are close","We see it differently at home","A form or fee is due soon","An earlier choice did not work out","No hurry, we want to plan early"]],
+s1:["Can name two or three careers that would suit"],
+s2:["Knows own strengths, with examples"],
+s3:["Knows the next step"],
+s4:["Home broadly agrees on the direction"],
+s5:["Education spending discussed at home"],
+s6:["Decision is causing worry or arguments"],
+decide:["Who will take the final decision?",["The student","Mother","Father","Both parents","The whole family together","Another relative or sponsor"]],
+pay:["If you take up paid guidance later, who would pay for it?",["Parents","The student","Parents and student together","Another relative or sponsor","We have not discussed it"]],
+when:["By when do you need to decide?",["Within a month","In 1 to 3 months","In 3 to 12 months","More than a year away","Not sure"]],
+tried:["What have you tried so far?",["Nothing yet","Friends, relatives or the internet","A teacher or school counsellor","A paid counsellor or consultant","A career test"]],
+want:["What would help you most?",["A clear picture of the student's strengths","A shortlist of careers that suit","A written plan we can follow","Someone to guide us for some months","Help to reach agreement at home"]],
+open:["If the first call is useful, how would you feel about a paid assessment?",["Open to it","I would like to know the cost first","We would have to discuss it at home","We want only free guidance for now"]],
+join:["Who can join the first call?",["Student and parent","Parent only","Student only"]]
+};
+const KEYS=Object.keys(Q),SC=["s1","s2","s3","s4","s5","s6"];
+const encode=a=>"CC1-"+KEYS.map(k=>a[k]||0).join("");
+const label=(k,a)=>a[k]?(SC.includes(k)?a[k]+" of 5":Q[k][1][a[k]-1]):"Not answered";
+
+const PHONE="917010668119",KEY="cc-checkin-v1",$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),clean=s=>(s||"").replace(/\s+/g," ").trim();
+const minor=()=>a.stage<3;
+let a={},step=0;
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.a){a=d.a;step=d.step||0}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a,step}))}catch{}};
+const W=(i,p,t)=>[i,p,t][(a.who||3)-1];
+const say=()=>({
+s1:W("I can name","My child can name","The student can name")+" two or three careers that would suit.",
+s2:W("I know what I am good at, and can give examples.","My child knows their strengths, and can give examples.","The student knows their strengths, and can give examples."),
+s3:"We know what the next step is after the present class or course.",
+s4:"Everyone at home broadly agrees on the direction.",
+s5:"We have spoken at home about what we can spend on education.",
+s6:"This decision is causing worry or arguments at home."});
+const T={name:["What should we call you?","First name is enough.",40],city:["Which town or city are you in?","",40],words:["In your own words, what is worrying or confusing you most?","A line or two is enough. Write it the way you would say it.",400],hope:["What would make the first call worth your time?","You may leave this blank.",300]};
+const STEPS=[["First, a little about you",["who","name","stage","city"]],["What brings you here",["need","words","why"]],["How clear things feel today",SC],["How your family decides",["decide","pay","join"]],["Timing and next step",["when","tried","want","open","hope"]]];
+function field(k){
+ if(T[k]){const[l,h,m]=T[k],big=m>100;return`<div class="f" id="f-${k}"><label class="lab" for="${k}">${l}</label>${h?`<p class="hint">${h}</p>`:""}`+(big?`<textarea id="${k}" maxlength="${m}">${esc(a[k]||"")}</textarea>`:`<input type="text" id="${k}" maxlength="${m}" value="${esc(a[k]||"")}">`)+"</div>"}
+ const r=(v,t)=>`<label class="o"><input type="radio" id="${k}-${v}" name="${k}" value="${v}" ${a[k]==v?"checked":""}><span>${t}</span></label>`;
+ return SC.includes(k)?`<fieldset id="f-${k}"><legend>${say()[k]}</legend><div class="sc">${[1,2,3,4,5].map(v=>r(v,v)).join("")}</div><div class="ends"><span>1: Not true</span><span>5: Very true</span></div></fieldset>`
+ :`<fieldset id="f-${k}"><legend>${Q[k][0]}</legend>${Q[k][1].map((t,i)=>r(i+1,t)).join("")}</fieldset>`}
+function show(focus){
+ $("intro").hidden=step>0;$("wiz").hidden=step<1||step>5;$("done").hidden=step<6;
+ if(step>0&&step<6){const[t,ks]=STEPS[step-1];$("count").textContent=`Step ${step} of 5`;$("bar").firstChild.style.width=step*20+"%";
+ $("form").innerHTML=`<h2 tabindex="-1" id="sh">${t}</h2>`+ks.map(field).join("")+`<div class="nav"><button class="s" type="button" id="back">Back</button><button class="p">${step<5?"Next":"See my summary"}</button></div>`;
+ $("back").onclick=()=>go(step-1)}
+ if(step>5)finish();
+ if(focus){scrollTo(0,0);(step>5?$("dh"):step?$("sh"):$("start")).focus({preventScroll:true})}}
+const go=n=>{step=n;save();show(true)};
+$("form").addEventListener("input",e=>{const t=e.target;if(t.type=="radio")a[t.name]=+t.value;else a[t.id]=t.value;const f=t.closest("fieldset,.f"),x=f&&f.querySelector(".err");if(x)x.remove();save()});
+$("form").addEventListener("submit",e=>{e.preventDefault();document.querySelectorAll("#form .err").forEach(x=>x.remove());
+ const miss=STEPS[step-1][1].filter(k=>k!="hope"&&!clean(String(a[k]||"")));
+ miss.forEach(k=>{const p=document.createElement("p");p.className="err";p.textContent=T[k]?"Please fill this in.":"Please choose one.";const f=$("f-"+k);f.insertBefore(p,f.children[1])});
+ if(miss.length){const f=$("f-"+miss[0]);f.scrollIntoView({block:"center"});f.querySelector("input,textarea").focus({preventScroll:true})}else go(step+1)});
+function message(){return["Hello nPathways, I have finished the Clarity Compass check-in and would like my free first call.","Name: "+clean(a.name),"City: "+clean(a.city),"Main question: "+label("need",a),"In my words: "+clean(a.words),...(clean(a.hope)?["For the call: "+clean(a.hope)]:[]),"Check-in code: "+encode(a)].join("\n")}
+function finish(){
+ $("heard").innerHTML=`<p><b>${esc(clean(a.name))}, your main question is:</b> ${label("need",a)}.</p><p><b>In your words:</b> ${esc(clean(a.words))}</p><p><b>Why now:</b> ${label("why",a)}. <b>Time to decide:</b> ${label("when",a)}.</p><p><b>Final decision:</b> ${label("decide",a)}. <b>What would help most:</b> ${label("want",a)}.</p>`;
+ const t=[];
+ if(a.s6>3)t.push("Let each person say what worries them, for two minutes each, without anyone answering back.");
+ if(a.s4<4)t.push("Each of you, write down one thing you agree on and one thing you do not. Bring both to the call.");
+ if(a.s2<4)t.push("List three things the student does well without being pushed. Add an example for each.");
+ if(a.s5<4||a.pay==5)t.push("Speak about the amount your family is comfortable spending on education. You need not tell us the figure.");
+ if(a.s1<4)t.push("Name two careers the student is curious about, and one the student would not want.");
+ if(a.s3<4)t.push("Note the next date that matters to you, such as a result, a form or a fee.");
+ t.push("Write the one question you want answered by the end of the call.");
+ if(t.length<3)t.unshift("Check whether the student and the parents would describe the plan in the same way.");
+ if(t.length<3)t.unshift("Ask what could make you change the present plan.");
+ $("talk").innerHTML=[...t.slice(0,-1).slice(0,2),t.at(-1)].map(x=>`<li>${x}</li>`).join("");
+ $("msg").textContent=message();$("wa").href=`https://wa.me/${PHONE}?text=`+encodeURIComponent(message());
+ $("oktext").textContent=(minor()?(a.who==1?"My parent or guardian has read these answers and agrees that I may send them. ":"I am the student's parent or guardian, or my parent or guardian is here with me, and we agree to send these answers. "):"")+"nPathways Global may use them to prepare for our call and to contact us about it.";
+ $("ok").checked=false;$("cerr").textContent="";$("cst").textContent=""}
+const agreed=()=>{const y=$("ok").checked;$("cerr").textContent=y?"":"Please tick the box below before you send or copy.";if(!y)$("ok").focus();return y};
+$("ok").onchange=()=>$("cerr").textContent="";
+$("wa").onclick=e=>{if(!agreed())e.preventDefault();else $("cst").textContent="WhatsApp should open with your message. Please press send there."};
+$("copy").onclick=async()=>{if(!agreed())return;try{await navigator.clipboard.writeText(message());$("cst").textContent="Copied. Paste it in WhatsApp to 70106 68119."}catch{$("cst").textContent="Could not copy. Please select the message above and copy it."}};
+$("clear").onclick=()=>{a={};try{localStorage.removeItem(KEY)}catch{}step=0;show(true)};
+$("back2").onclick=()=>go(5);$("start").onclick=()=>go(1);
+$("ticks").innerHTML=Array.from({length:24},(_,i)=>`<line x1="200" y1="50" x2="200" y2="${i%6?58:66}" transform="rotate(${i*15} 200 200)"/>`).join("");
+show();
+}
+</script></body></html>

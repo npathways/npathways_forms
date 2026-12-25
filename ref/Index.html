@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Clarity Compass team desk</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--g:#233D00;--a:#FDBA31;--line:#c9d0c0;--soft:#f3f6ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#111;font:16px/1.55 Lexend,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--g);line-height:1.15;margin:0 0 12px}h1{font-size:32px;overflow-wrap:anywhere}h2{font-size:22px}h3{font-size:17px}
+button,input,select,textarea{font:16px/1.4 Lexend,Verdana,sans-serif;min-height:44px;border-radius:7px;border:2px solid #7d8772;padding:9px 12px;background:#fff;color:#111}
+input,select,textarea{width:100%}textarea{min-height:84px}button{cursor:pointer;border-color:var(--g);color:var(--g);font-weight:600}button:hover{background:var(--soft)}
+.p{background:var(--g);color:#fff}button:disabled{cursor:not-allowed}.p:hover{background:var(--a);color:#111}:focus-visible{outline:4px solid var(--a);outline-offset:2px}[hidden]{display:none!important}
+label{display:block;font-weight:600;font-size:15px}label>*{margin-top:4px;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}aside{background:var(--soft);padding:22px 18px}main{padding:26px max(3vw,16px) 60px;max-width:1040px}
+aside button{width:100%;margin-top:8px}#list button,#dfres button{text-align:left;border-color:transparent;background:none;font-weight:400;color:#111}#list button:hover,#dfres button:hover{border-color:var(--g)}#list [aria-current=true]{background:#fff;border-color:var(--g)}#list b,#dfres b{display:block;overflow-wrap:anywhere}#list{margin:18px 0}
+@media(max-width:760px){#app{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>#login{max-width:430px;margin:12vh auto;padding:0 20px}#login label{margin-bottom:16px}#code{background:var(--soft);border:2px solid var(--g);border-radius:8px;padding:16px;margin:0 0 20px}#code b{font-size:22px;letter-spacing:.04em}</style>
+<form id="login"><h1>Clarity Compass team desk</h1><p>Sign in with your work email and the access code your admin gave you.</p><label>Work email<input id="l-email" type="email" autocomplete="username" required></label><label>Access code<input id="l-code" type="password" autocomplete="current-password" required></label><button class="p" id="l-go">Sign in</button><p id="lst" role="status"></p></form>
+<div id="app" hidden><aside><h2>Clarity Compass team desk</h2><p style="font-size:14px;margin:0 0 14px">Internal use only. Do not send this page to clients.</p><nav id="nav"><button id="v-clients">Clients</button><button id="v-admin" hidden>Admin</button></nav><div id="cside">
+<label for="paste">Paste the client's WhatsApp message</label><textarea id="paste"></textarea><button class="p" id="add">Make the call brief</button><button id="blank">Start blank, for a phone caller</button><p id="st" role="status" style="font-size:14px"></p>
+<section id="dfside" style="margin:18px 0"><label for="dfq">Find a lead in the DF sheet</label><input id="dfq" type="search" placeholder="Name or phone" disabled><button id="dfgo">Connect the DF sheet</button><p id="dfst" role="status" style="font-size:14px;margin:8px 0"></p><div id="dfres"></div></section>
+<label for="find">Find a client</label><input id="find" type="search"><div id="list"></div>
+<button id="copyall">Copy all clients for a sheet</button><p style="font-size:14px">Everyone in the same organisation sees the same clients.</p><button id="reload">Refresh the list</button></div><p id="mename" style="font-size:14px;margin:18px 0 0"></p><button id="out">Sign out</button></aside>
+<style>
+#brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:18px 0 28px}#brief>div{padding:18px;border:2px solid var(--line);border-radius:8px}#brief>div:first-child{background:var(--g);color:#fff;border-color:var(--g)}#brief>div:first-child h3{color:var(--a)}#brief p{margin:0 0 8px;overflow-wrap:anywhere}#brief p:last-child{margin:0}.big{font-size:20px;font-weight:700;line-height:1.3}
+.flag{background:#fff1cf;padding:12px 14px;border-radius:7px;margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:28px;align-items:end}.w{grid-column:1/-1}#ask li{margin-bottom:9px}section{margin-bottom:28px}.row{display:flex;gap:10px;flex-wrap:wrap}summary{cursor:pointer;font-weight:600;color:var(--g);padding:10px 0;min-height:44px}
+@media(max-width:560px){#brief{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#nav{display:flex;gap:8px;margin-bottom:18px}#nav button{flex:1;margin:0;background:#fff}#nav button:hover{background:var(--a);color:#111}#nav button[aria-current]{background:var(--g);color:#fff}
+.org{border-top:3px solid var(--g);padding:16px 0 8px;margin-top:22px}.org header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.org h3{font-size:20px;margin:0;overflow-wrap:anywhere}
+.per{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.per p{margin:0;overflow-wrap:anywhere}.per small{font-size:14px;color:#444}.off{opacity:.65}
+.ck{display:flex;gap:10px;align-items:center;font-weight:400;min-height:44px;cursor:pointer}.ck input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:var(--g)}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:15px;padding:0}
+@media(max-width:560px){.per{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="admin" hidden><h1>Admin</h1><p>Add each person when they join. After you have onboarded them, press Give login details against their name.</p><div id="code" hidden><h2>Login details for <span id="cname"></span></h2><pre id="ctext" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#fff;padding:14px;border-radius:7px;margin:0 0 14px"></pre><p>Send this only to them. The code will not be shown again after you close this.</p><div class="row"><button class="p" id="cmail" type="button">Email it to them</button><button id="ccopy" type="button">Copy the message for WhatsApp</button><button id="cdone" type="button">Close</button></div><p id="cst2" role="status" style="margin-bottom:0"></p></div>
+<p id="adst" role="status"></p>
+<div id="edit"><form id="pf"><h2 id="pft">Add a person</h2><div class="grid"><label>Full name<input id="p-name" maxlength="80" required></label><label>Role<input id="p-role" maxlength="80" list="roles" required></label><label>Email they will sign in with<input id="p-email" type="email" maxlength="120" required></label>
+<fieldset class="w"><legend>Organisations</legend><div id="p-orgs"></div></fieldset>
+<fieldset class="w"><legend>What they can do</legend><label class="ck"><input type="checkbox" id="p-leads">See DF sheet leads and save call summaries there</label><label class="ck"><input type="checkbox" id="p-admin">Admin: add people and organisations, and see every client</label></fieldset></div>
+<div class="row"><button class="p" id="p-save">Add person</button><button type="button" id="p-cancel" hidden>Cancel</button></div><p id="pst" role="status"></p></form>
+<form id="of" style="margin:28px 0"><h2>Add an organisation</h2><div class="grid"><label>Organisation name<input id="o-name" maxlength="80" required></label><button style="width:auto;justify-self:start">Add organisation</button></div><p id="ost" role="status"></p></form></div>
+<h2>People</h2><label for="pq" style="max-width:340px">Find a person<input id="pq" type="search"></label><div id="people"></div>
+<datalist id="roles"><option>Founder and Principal Counsellor<option>COO and Head of Partnerships and Outreach<option>Student Engagement Executive<option>Operations and Research Executive<option>Customer Delight Manager</datalist><datalist id="staff"></datalist></main>
+<main id="main"><p id="none">No clients yet. Paste a check-in message, or start blank for a phone caller.</p><div id="rec" hidden><h1 id="nm"></h1><p id="sub" style="margin:0"></p><div id="brief"></div>
+<label style="max-width:320px;margin-bottom:24px">Organisation<select id="c-org"></select></label><p id="svst" role="status" style="font-size:14px"></p><section id="df"><h2>DF Protocol sheet</h2><label for="t2" style="max-width:320px">Phone number (from WhatsApp)<input id="t2" type="tel"></label><div id="dfinfo"></div>
+<div id="dfnew" class="grid" hidden style="margin:12px 0"><label>Outreach handler<select id="dfh"><option value="">Choose</option></select></label></div>
+<p style="margin:14px 0 4px;font-weight:600">What will be saved in Remarks</p><p id="dfprev" style="background:var(--soft);padding:12px 14px;border-radius:7px;margin:0 0 10px;overflow-wrap:anywhere"></p>
+<button class="p" id="dfsave">Save to the DF sheet</button><p id="dfst2" role="status"></p></section>
+<section id="flags"></section><section><h2>Ask on the call</h2><ol id="ask"></ol></section>
+<section><h2>Your notes from the call</h2><div class="grid" id="notes"></div></section>
+<details id="ans"><summary>See or correct the client's answers</summary><div class="grid" id="answers"></div></details>
+<div class="row"><button class="p" id="copy1">Copy this client's brief</button><button id="del">Delete this client</button></div><p id="st2" role="status"></p></div></main></div>
+<script>
+{
+const Q={
+who:["Who is filling this in?",["The student","A parent or guardian","Student and parent together"]],
+stage:["Where is the student now?",["Class 9 or 10","Class 11 or 12","In college","Finished college"]],
+need:["Which one is closest to your main question?",["Choosing a stream or subjects","Choosing a course or college","Too many options, and we cannot decide","We do not know what would suit the student","Whether to study abroad","The present course does not feel right","Getting ready for a job"]],
+why:["Why are you looking at this now?",["Results or admissions are close","We see it differently at home","A form or fee is due soon","An earlier choice did not work out","No hurry, we want to plan early"]],
+s1:["Can name two or three careers that would suit"],
+s2:["Knows own strengths, with examples"],
+s3:["Knows the next step"],
+s4:["Home broadly agrees on the direction"],
+s5:["Education spending discussed at home"],
+s6:["Decision is causing worry or arguments"],
+decide:["Who will take the final decision?",["The student","Mother","Father","Both parents","The whole family together","Another relative or sponsor"]],
+pay:["If you take up paid guidance later, who would pay for it?",["Parents","The student","Parents and student together","Another relative or sponsor","We have not discussed it"]],
+when:["By when do you need to decide?",["Within a month","In 1 to 3 months","In 3 to 12 months","More than a year away","Not sure"]],
+tried:["What have you tried so far?",["Nothing yet","Friends, relatives or the internet","A teacher or school counsellor","A paid counsellor or consultant","A career test"]],
+want:["What would help you most?",["A clear picture of the student's strengths","A shortlist of careers that suit","A written plan we can follow","Someone to guide us for some months","Help to reach agreement at home"]],
+open:["If the first call is useful, how would you feel about a paid assessment?",["Open to it","I would like to know the cost first","We would have to discuss it at home","We want only free guidance for now"]],
+join:["Who can join the first call?",["Student and parent","Parent only","Student only"]]
+};
+const KEYS=Object.keys(Q),SC=["s1","s2","s3","s4","s5","s6"];
+const encode=a=>"CC1-"+KEYS.map(k=>a[k]||0).join("");
+const label=(k,a)=>a[k]?(SC.includes(k)?a[k]+" of 5":Q[k][1][a[k]-1]):"Not answered";
+
+const KEY="cc-desk-v1",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const OFFERS=["Compass Core, ₹8,000 + GST","Compass Pro, ₹14,500 + GST","Single assessment and session, ₹5,500 + GST","No paid offer yet"],CALL=["Call within 24 hours","Call this week","Nurture, no sales call yet"];
+const TX={name:"Name",phone:"Phone number",city:"City",words:"In their words",hope:"What would make the call worthwhile"};
+const N={real:["The real problem, in one sentence","t"],said:["Their exact words worth remembering","t"],decider:["Decision maker confirmed","i"],budget:["Comfort with spending","i"],objection:["What is holding them back","i"],offer:["Offer you will discuss",OFFERS],ready:["When to act",CALL],owner:["Who will follow up","i"],next:["Next step","i"],date:["Next step date","d"]};
+let db=[],cur=null,me=null,token="",orgs=[],people=[],leads=null,busy=false,editing=null;
+/* Hosting this page on your own site: paste the Google web app link, ending in /exec, between the quotes. */
+const API_URL="";
+const offline={message:"Could not reach the server. Check your connection."};
+const run=(f,...x)=>!(window.google&&google.script)?(API_URL?fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:f,args:x})}).then(r=>r.json()).catch(()=>{throw offline}):Promise.reject({message:"This page is not connected yet. The API_URL line has to be filled in."})):new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(()=>no(offline))[f](...x));
+async function api(action,d){const o=await run("api",token,action,d||{});if(o&&o.ok!==undefined&&!o.error)return o.ok;if(o&&o.error=="signin"){leave("Your sign-in has ended. Please sign in again.");throw{message:"Please sign in again."}}throw{message:(o&&o.error)||"The server did not answer."}}
+/* Saving: one request at a time for each client, sent shortly after typing stops */
+const wait={};let sending={};
+function save(){const r=rec();if(!r)return;r.dirty=true;$("svst").textContent="Saving...";clearTimeout(wait[r.id]);wait[r.id]=setTimeout(()=>push(r),900)}
+async function push(r){clearTimeout(wait[r.id]);while(sending[r.key])await sending[r.key];if(!r.dirty||r.gone)return !r.gone;r.dirty=false;let done;sending[r.key]=new Promise(f=>done=f);
+ try{const o=await api("saveClient",{client:{id:r.saved?r.id:"",rev:r.rev,org:r.org,t:r.t,a:r.a,n:r.n}});const was=r.id;r.id=o.id;r.rev=o.rev;r.saved=true;if(cur==was)cur=o.id;list();if(rec()==r&&!r.dirty)$("svst").textContent="Saved.";return true}
+ catch(e){r.dirty=true;if(rec()==r)$("svst").textContent=e.message=="conflict"?"Not saved. Someone else changed this client. Copy your notes, then press Refresh the list.":"Not saved. "+e.message;return false}
+ finally{delete sending[r.key];done()}}
+const wrap=c=>({...c,key:c.id,saved:true,n:c.n||{},t:{name:"",phone:"",city:"",words:"",hope:"",...c.t}});
+const rec=()=>db.find(r=>r.id===cur);
+function judge(a){
+ const have=KEYS.filter(k=>a[k]).length,minor=a.stage&&a.stage<3;
+ let offer,why;
+ if(!a.want||!a.open)offer=null,why="Ask what would help most, and how they feel about a paid step.";
+ else if(a.open==4)offer=3,why="They want only free guidance now. Give one useful answer and stay in touch.";
+ else if(a.want==4)offer=1,why="They asked for guidance over some months, and Pro has the six-month follow-through.";
+ else if(a.want==1)offer=2,why="They want to understand strengths. One assessment and a session answers that. Move to Core only if they also need a written plan.";
+ else offer=0,why=["","","They want a shortlist of careers. Core has the assessment, report and debrief that lead to one.","They want a written plan, and Core ends in one.","","They need to agree at home. The Core debrief puts student and parents in one conversation."][a.want];
+ const parts=[a.when,a.open,a.join,a.why,a.s1,a.s2,a.s3];let ready=null,pts=0;
+ if(parts.every(Boolean)){const gap=5-(a.s1+a.s2+a.s3)/3;
+  pts=[3,3,2,0,1][a.when-1]+[3,2,1,0][a.open-1]+(a.join==1?2:a.join==2?1:minor?0:2)+(a.why==5?0:1)+(gap>=2.5?2:gap>=1.5?1:0);
+  ready=a.open==4?2:pts>=8?0:pts>=5?1:2}
+ const f=[];
+ if(minor&&a.who==1)f.push("A school student filled this in alone. Speak to the parent before anything else.");
+ if(a.s6>=4)f.push("They report worry or arguments at home. Begin with how the student is doing, and leave fees for later. If the student sounds unwell or unsafe, stop the sales conversation and involve the parent and a qualified professional.");
+ if(a.join==3&&[2,3,4,5,6].includes(a.decide))f.push("The person who decides is not joining. Fix a time when they can.");
+ if(a.join==2)f.push("The student is not joining. You will hear only one side.");
+ if(a.decide==6||a.pay==4)f.push("A relative or sponsor has a say. Find out who, and what they expect.");
+ if(a.s4<=2||a.why==2)f.push("The family does not agree yet. Do not take sides on the first call.");
+ if(a.pay==5||a.s5<=2)f.push("Money has not been discussed at home. Let them discuss it before you ask for a decision.");
+ if(a.why==3)f.push("A form or fee is due soon. Get the exact date first.");
+ if(a.tried==4)f.push("They have paid for guidance before. Find out what disappointed them before describing yours.");
+ if(a.tried==5)f.push("They have taken a career test. Ask to see that report before proposing another.");
+ const q=[];
+ q.push({1:"Which streams are you choosing between, and what does each one mean to you?",2:"Which courses or colleges are on your list, and who added each one?",3:"If you had to remove half of the options today, which would go first?",4:"When does the student lose track of time? What were they doing?",5:"What do you hope to get abroad that you cannot get here?",6:"When did the present course begin to feel wrong? What happened?",7:"Which job would you apply for this week, and what stops you?"}[a.need]||"What made you contact us now?");
+ if(a.s4<=3)q.push("How would each person at home describe the right choice?");
+ if(a.why==4)q.push("How was the earlier choice made? Who was in the room?");
+ if(a.s2<=3)q.push("Tell me about something the student did well without being asked.");
+ if(a.tried>1)q.push("What helped in what you tried, and what did not?");
+ q.push("If nothing changes in six months, what worries you most?","Besides the people on this call, who else should be comfortable with the decision?");
+ if(a.open==2)q.push("They asked about cost. State the fee plainly, then stop and let them respond.");
+ return{have,offer,why,ready,pts,f,q}}
+function brief(){const r=rec(),a=r.a,j=judge(a),n=r.n;
+ $("nm").textContent=r.t.name||"New client";$("sub").textContent=[r.t.city,a.stage&&label("stage",a),a.who&&"Filled in by: "+label("who",a),new Date(r.at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})].filter(Boolean).join(" · ");
+ $("brief").innerHTML=`<div><h3>Their problem</h3><p class="big">${a.need?label("need",a):"Not known yet"}</p><p>${esc(r.t.words)}</p><p>Why now: ${label("why",a)}</p></div><div><h3>Who decides and pays</h3><p class="big">${a.decide?label("decide",a):"Not known yet"}</p><p>Pays: ${label("pay",a)}</p><p>Joining the call: ${label("join",a)}</p><p>Agreement at home: ${label("s4",a)}</p></div><div><h3>Offer to discuss</h3><p class="big">${j.offer==null?"Not known yet":OFFERS[j.offer]}</p><p>${j.why}</p></div><div><h3>How ready they are</h3><p class="big">${j.ready==null?"Not known yet":CALL[j.ready]}</p><p>${j.ready==null?"Fill in timing, paid step, who joins, why now and the first three statements.":`${j.pts} of 11 points. Decide by: ${label("when",a)}. Paid step: ${label("open",a)}.`}</p></div>`;
+ $("flags").hidden=!j.f.length;$("flags").innerHTML="<h2>Take care</h2>"+j.f.map(x=>`<p class="flag">${x}</p>`).join("");
+ $("ask").innerHTML=j.q.map(x=>`<li>${x}</li>`).join("");dfPanel()}
+function show(){const r=rec();if(r){$("t2").value=r.t.phone||"";$("c-org").replaceChildren(...orgs.map(o=>{const x=el("option",o.name);x.value=o.id;x.selected=o.id==r.org;return x}));$("svst").textContent=r.dirty?"Not saved yet.":""}$("dfst2").textContent="";$("dfh").value="";disarm();$("none").hidden=!!r;$("rec").hidden=!r;list();if(!r)return;brief();
+ $("notes").innerHTML=Object.entries(N).map(([k,[l,t]])=>{const v=esc(r.n[k]||"");return`<label class="${t=="t"?"w":""}">${l}`+(t=="t"?`<textarea id="n-${k}">${v}</textarea>`:Array.isArray(t)?`<select id="n-${k}"><option value="">Not decided</option>${t.map(o=>`<option ${o==r.n[k]?"selected":""}>${o}</option>`).join("")}</select>`:`<input id="n-${k}" type="${t=="d"?"date":"text"}" ${k=="owner"?'list="staff"':""} value="${v}">`)+"</label>"}).join("");
+ $("answers").innerHTML=Object.entries(TX).map(([k,l])=>`<label>${l}<input id="t-${k}" value="${esc(r.t[k])}"></label>`).join("")+KEYS.map(k=>`<label>${Q[k][0]}<select id="a-${k}"><option value="0">Not answered</option>${(Q[k][1]||["1, not true","2","3","4","5, very true"]).map((o,i)=>`<option value="${i+1}" ${r.a[k]==i+1?"selected":""}>${o}</option>`).join("")}</select></label>`).join("")}
+function list(){const f=$("find").value.toLowerCase();$("list").innerHTML=db.filter(r=>(r.t.name+" "+r.t.city).toLowerCase().includes(f)).map(r=>{const j=judge(r.a);return`<button data-id="${esc(r.id)}" aria-current="${r.id===cur}"><b>${esc(r.t.name||"New client")}</b>${esc(r.n.ready||(j.ready==null?"Answers incomplete":CALL[j.ready]))}</button>`}).join("")}
+function add(t,a){const r={id:"c"+Date.now()+Math.random().toString(36).slice(2,6),at:Date.now(),t,a,n:{},org:(orgs.find(o=>me.orgs.includes(o.id))||orgs[0]||{}).id||""};r.key=r.id;db.unshift(r);cur=r.id;save();show();$("ans").open=!KEYS.some(k=>a[k])}
+$("add").onclick=()=>{const m=$("paste").value,c=m.match(/CC1-(\d{17})(?!\d)/);if(!c){$("st").textContent="No check-in code found. Paste the whole message, including the last line that has CC1.";return}
+ const a={};let bad=false;KEYS.forEach((k,i)=>{const v=+c[1][i];if(v>(Q[k][1]?Q[k][1].length:5))bad=true;else if(v)a[k]=v});if(bad){$("st").textContent="The code looks altered. Ask the client to copy the message again.";return}
+ const g=l=>(m.match(new RegExp("^[ \\t]*"+l+":[ \\t]*(.*)$","m"))||["",""])[1].trim();
+ $("paste").value="";$("st").textContent="Brief ready.";add({name:g("Name"),city:g("City"),words:g("In my words"),hope:g("For the call")},a)};
+$("blank").onclick=()=>{add({name:"",city:"",words:"",hope:""},{});$("ans").scrollIntoView();$("t-name").focus()};
+$("list").onclick=e=>{const b=e.target.closest("button");if(b){cur=b.dataset.id;arm=0;$("del").textContent="Delete this client";$("st2").textContent="";show();$("main").scrollIntoView()}};
+$("find").oninput=list;
+$("rec").addEventListener("input",e=>{const r=rec(),v=e.target.value;let[p,k]=e.target.id.split("-");if(p=="t2"){p="t";k="phone";$("t-phone").value=v}else if(k=="phone")$("t2").value=v;disarm();if(p=="n")r.n[k]=v;else if(p=="t")r.t[k]=v;else if(p=="a"){if(+v)r.a[k]=+v;else delete r.a[k]}else return;save();brief();list()});
+const cols=r=>{const j=judge(r.a);return[["Date",new Date(r.at).toLocaleDateString("en-IN")],...Object.entries(TX).map(([k,l])=>[l,r.t[k]]),...KEYS.map(k=>[Q[k][0],label(k,r.a)]),["Suggested offer",j.offer==null?"":OFFERS[j.offer]],["Suggested action",j.ready==null?"":CALL[j.ready]],...Object.entries(N).map(([k,[l]])=>[l,r.n[k]||""])]};
+const cell=s=>{s=String(s??"").replace(/\s+/g," ").trim();return/^[=+\-@]/.test(s)?"'"+s:s};
+async function copy(t,el,ok){let y=false;try{await navigator.clipboard.writeText(t);y=true}catch{const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();try{y=document.execCommand("copy")}catch{}a.remove()}el.textContent=y?ok:"This browser did not allow copying. Select the text and copy it."}
+$("copyall").onclick=()=>{const d=db;if(!d.length){$("st").textContent="There are no clients yet.";return}
+ copy([cols(d[0]).map(c=>c[0]).join("\t"),...d.map(r=>cols(r).map(c=>cell(c[1])).join("\t"))].join("\n"),$("st"),"Copied. Paste into the first cell of a sheet.")};
+$("copy1").onclick=()=>{const r=rec(),j=judge(r.a);copy(cols(r).filter(c=>c[1]).map(c=>c.join(": ")).join("\n")+"\nTake care: "+(j.f.join(" ")||"Nothing flagged"),$("st2"),"Copied.")};
+let arm=0;$("del").onclick=()=>{if(!arm){arm=1;$("del").textContent="Press again to delete for good";return}arm=0;$("del").textContent="Delete this client";const x=rec();x.gone=true;clearTimeout(wait[x.id]);(async()=>{try{while(sending[x.key])await sending[x.key];if(x.saved)await api("deleteClient",{id:x.id});db=db.filter(q=>q!==x);if(cur==x.id)cur=db[0]?.id;show()}catch(e){x.gone=false;$("st2").textContent="Not deleted. "+e.message}})()};
+const ph=s=>String(s??"").replace(/\D/g,"").slice(-10);
+const match=p=>leads&&ph(p).length==10?leads.filter(l=>ph(l.c[5])==ph(p)):[];
+function summary(r){const a=r.a,j=judge(a),n=r.n,d=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}),b=[];
+ const p=(l,v)=>{v=String(v||"").replace(/\s+/g," ").trim();if(v)b.push(l+": "+v.replace(/[.]+$/,""))};
+ p("Stage",a.stage&&label("stage",a));p("Main question",a.need&&label("need",a));p("Real problem",n.real);p("Decides",n.decider||(a.decide&&label("decide",a)));p("Pays",a.pay&&label("pay",a));p("Decide by",a.when&&label("when",a));p("Holding back",n.objection);p("Offer to discuss",n.offer||(j.offer==null?"":OFFERS[j.offer]));p("Action",n.ready||(j.ready==null?"":CALL[j.ready]));p("Next step",[n.next,n.date&&n.date.split("-").reverse().join("/")].filter(Boolean).join(", "));p("Follow-up by",n.owner);
+ return b.length?"Clarity Compass "+d+". "+b.join(". ")+".":""}
+let sure=0;function disarm(){sure=0;$("dfsave").textContent="Save to the DF sheet"}
+function dfPanel(){const r=rec();if(!r)return;$("df").hidden=!me.leads;const m=match(r.t.phone),box=$("dfinfo"),s=summary(r);box.replaceChildren();
+ const add=(t,b)=>{const p=document.createElement("p");p.style.cssText="margin:10px 0 0;overflow-wrap:anywhere;white-space:pre-line";if(b){const x=document.createElement("b");x.textContent=b+" ";p.append(x)}p.append(t);box.append(p)};
+ $("dfnew").hidden=!(leads&&ph(r.t.phone).length==10&&!m.length);
+ if(!leads)add("Not connected yet. Use Connect the DF sheet.");
+ else if(ph(r.t.phone).length<10)add("Enter the 10-digit phone number to match this client with a lead.");
+ else if(m.length>1)add("This phone number is on "+m.length+" rows. Correct the sheet before saving.");
+ else if(!m.length)add("New lead. Saving adds one row at the end of Sector 1, with status Follow Up.");
+ else{const c=m[0].c;add(`${c[4]}, row ${m[0].row}`,"Found:");add(c[9]||"No status yet","Status:");add(c[3]||"None","Handler:");add(c[8]||"None","Remarks so far:")}
+ $("dfprev").textContent=s||"Nothing yet. Add the client's answers or your notes first.";
+ $("dfsave").disabled=busy||!leads||!s||ph(r.t.phone).length<10||m.length>1;$("dfsave").style.opacity=$("dfsave").disabled?.5:1;
+}
+function dfFind(){const q=$("dfq").value.trim().toLowerCase(),d=q.replace(/\D/g,""),o=$("dfres");o.replaceChildren();if(!leads||q.length<2)return;
+ const hit=leads.filter(l=>l.c[4].toLowerCase().includes(q)||(d.length>3&&ph(l.c[5]).includes(d.slice(-10))));
+ hit.slice(0,8).forEach(l=>{const b=document.createElement("button"),n=document.createElement("b");n.textContent=l.c[4]||"No name";b.append(n,[l.c[9]||"No status",l.c[3]].filter(Boolean).join(", "));b.onclick=()=>pick(l);o.append(b)});
+ $("dfst").textContent=hit.length?(hit.length>8?`Showing 8 of ${hit.length}. Type more of the name.`:""):"No lead found."}
+function pick(l){const old=db.find(r=>ph(r.t.phone)&&ph(r.t.phone)==ph(l.c[5]));$("dfq").value="";$("dfres").replaceChildren();if(old){cur=old.id;save();show()}else add({name:l.c[4],phone:l.c[5],city:l.c[7],words:"",hope:""},{});$("main").scrollIntoView()}
+async function connect(){if(busy)return;busy=true;$("dfst").textContent="Reading the DF sheet...";
+ try{const o=await api("leads");leads=o.leads;const v=$("dfh").value;$("dfh").replaceChildren(new Option("Choose",""),...o.handlers.map(h=>new Option(h,h)));$("dfh").value=v;$("dfst").textContent=leads.length+" leads read.";$("dfq").disabled=false;$("dfgo").textContent="Read the sheet again"}
+ catch(e){$("dfst").textContent=e.message}busy=false;if(rec())dfPanel()}
+$("dfgo").onclick=connect;$("dfq").oninput=dfFind;$("dfh").onchange=disarm;
+$("dfsave").onclick=async()=>{const r=rec(),s=summary(r),st=$("dfst2");if(busy||!s)return;
+ const h=$("dfh").value;if(!match(r.t.phone).length&&!h){st.textContent="Choose the outreach handler first.";$("dfh").focus();return}
+ if(r.sent===s){st.textContent="This summary is already in the sheet.";return}
+ if(!sure){sure=1;$("dfsave").textContent="Press again to save in the shared sheet";return}
+ disarm();busy=true;dfPanel();st.textContent="Saving...";
+ try{r.dirty=r.dirty||!r.saved;if(!await push(r))throw{message:"The client itself could not be saved first, so nothing went to the sheet."};const o=await api("saveLead",{id:r.id,text:s,handler:h});leads=o.leads;r.rev=o.client.rev;r.sent=s;if(rec()===r)st.textContent="Saved in Sector 1, row "+o.row+"."}
+ catch(e){if(rec()===r)st.textContent=e.message}
+ busy=false;dfPanel()};
+/* Admin */
+const byName=(a,b)=>a.name.localeCompare(b.name),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+function view(ad){$("admin").hidden=!ad;$("main").hidden=ad;$("cside").hidden=ad;$("v-admin").toggleAttribute("aria-current",ad);$("v-clients").toggleAttribute("aria-current",!ad);scrollTo(0,0)}
+$("v-clients").onclick=()=>view(false);$("v-admin").onclick=()=>view(true);const admin=true;
+function orgBoxes(sel){$("p-orgs").replaceChildren(...(orgs||[]).map(o=>{const l=el("label",null,"ck"),i=el("input");i.type="checkbox";i.id="po-"+o.id;i.value=o.id;i.checked=sel.includes(o.id);l.append(i,o.name);return l}));if(!orgs||!orgs.length)$("p-orgs").append(el("p","Add an organisation first."))}
+const picked=()=>[...$("p-orgs").querySelectorAll(":checked")].map(x=>x.value);
+function form(p){editing=p?p.id:null;$("pft").textContent=p?"Edit "+p.name:"Add a person";$("p-save").textContent=p?"Save changes":"Add person";$("p-cancel").hidden=!p;$("p-name").value=p?p.name:"";$("p-role").value=p?p.role:"";$("p-email").value=p?p.email||"":"";$("p-leads").checked=!!(p&&p.leads);$("p-admin").checked=!!(p&&p.admin);orgBoxes(p?p.orgs:orgs&&orgs.length==1?[orgs[0].id]:[])}
+/* A two-press button, for steps that cannot be undone */
+function twice(b,ask,go){let on=0;const was=b.textContent;b.type="button";b.onclick=()=>{if(on){on=0;b.textContent=was;go()}else{on=1;b.textContent=ask}};return b}
+const write=async(f,out,ok)=>{out.textContent="Saving...";try{await f();out.textContent=ok;return true}catch(e){out.textContent=e.message;return false}};
+const keepP=p=>{people=[...people.filter(x=>x.id!=p.id),p].sort(byName);synced()},keepO=o=>{orgs=[...orgs.filter(x=>x.id!=o.id),o].sort(byName);synced();show()};
+let given=null;function showCode(o){given=o;$("cname").textContent=o.person.name;$("ctext").textContent=o.text;$("cst2").textContent="";$("cmail").disabled=false;$("code").hidden=false;$("code").scrollIntoView({block:"center"})}
+$("ccopy").onclick=()=>copy(given.text,$("cst2"),"Copied. Paste it in a private chat with them.");
+$("cmail").onclick=async()=>{const g=given;$("cmail").disabled=true;$("cst2").textContent="Sending...";try{await api("emailLogin",{id:g.person.id,code:g.code});if(given==g)$("cst2").textContent="Sent to "+g.person.email+"."}catch(e){if(given==g){$("cst2").textContent=e.message;$("cmail").disabled=false}}};
+$("cdone").onclick=()=>{$("code").hidden=true;$("ctext").textContent="";given=null};
+const day=t=>new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+function person(p){const d=el("div",null,"per"+(p.active===false?" off":"")),a=el("div"),b=el("div"),c=el("div",null,"row"),n=el("p");n.append(el("b",p.name));if(p.active===false)n.append(" (no longer active)");a.append(n,el("p",p.role));if(p.email)a.append(el("small",p.email));
+ b.append(el("p",p.admin?"Admin":"Team member"),el("p",p.leads?"Can see DF sheet leads":"No access to DF sheet leads"),el("p",!p.given?"Login not given yet":p.last?"Last signed in "+day(p.last):"Login given "+day(p.given)+", not signed in yet"));
+ if(admin){const e=el("button","Edit"),t=el("button",p.active===false?"Make active":"Make inactive");e.onclick=()=>{form(p);$("pst").textContent="";$("pf").scrollIntoView();$("p-name").focus({preventScroll:true})};t.onclick=()=>write(async()=>keepP((await api("savePerson",{person:{...p,active:p.active===false}})).person),$("adst"),p.name+" updated.");c.append(e,t);if(p.active!==false){const go=()=>write(async()=>{const o=await api("giveLogin",{id:p.id});keepP(o.person);showCode(o)},$("adst"),p.given?"The old code no longer works.":"Login details are ready."),b=el("button",p.given?"New login details":"Give login details",p.given?"":"p");if(p.given)twice(b,"Press again to replace the old code",go);else b.onclick=go;c.prepend(b)}
+  if(p.active===false)c.append(twice(el("button","Delete"),"Press again to delete",()=>write(()=>(async()=>{await api("deletePerson",{id:p.id});people=people.filter(x=>x.id!=p.id);synced()})(),$("adst"),p.name+" deleted.")))}
+ d.append(a,b,c);return d}
+function roster(){if(!orgs||!people)return;const q=$("pq").value.trim().toLowerCase(),hit=people.filter(p=>(p.name+" "+p.role+" "+(p.email||"")).toLowerCase().includes(q)),box=$("people");box.replaceChildren();
+ const group=(name,list,o)=>{const s=el("section",null,"org"),h=el("header");h.append(el("h3",name));
+  if(o&&admin){const w=el("div",null,"row"),rn=el("button","Rename");rn.onclick=()=>{const f=el("form",null,"row"),i=el("input"),k=el("button","Save name");i.value=o.name;i.maxLength=80;i.required=true;i.setAttribute("aria-label","New name for "+o.name);i.style.width="auto";f.append(i,k);f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v)return;if(orgs.some(x=>x.id!=o.id&&x.name.toLowerCase()==v.toLowerCase())){$("adst").textContent="Another organisation has that name.";return}write(()=>api("saveOrg",{id:o.id,name:v}).then(keepO),$("adst"),"Name changed.")};h.replaceChildren(f);i.focus()};w.append(rn);
+   if(!people.some(p=>p.orgs.includes(o.id)))w.append(twice(el("button","Delete"),"Press again to delete",()=>write(()=>(async()=>{await api("deleteOrg",{id:o.id});orgs=orgs.filter(x=>x.id!=o.id);synced();show()})(),$("adst"),o.name+" deleted.")));h.append(w)}
+  s.append(h);list.forEach(p=>s.append(person(p)));if(!list.length)s.append(el("p",q?"No match here.":"No people added yet."));box.append(s)};
+ orgs.forEach(o=>group(o.name,hit.filter(p=>p.orgs.includes(o.id)),o));const loose=hit.filter(p=>!p.orgs.some(i=>orgs.some(o=>o.id==i)));if(loose.length)group("Not in any organisation",loose);
+ if(!orgs.length&&!loose.length)box.append(el("p","No organisations yet."))}
+function synced(){roster();if(!orgs||!people)return;
+ const keep=editing?picked():null;if(!$("pf").contains(document.activeElement)&&!editing&&!$("p-name").value)form(null);else orgBoxes(keep||picked())}
+$("pq").oninput=roster;$("p-cancel").onclick=()=>{form(null);$("pst").textContent=""};
+let saving=false;
+$("pf").onsubmit=async e=>{e.preventDefault();if(saving)return;const st=$("pst"),v=i=>$(i).value.trim(),o=picked(),name=v("p-name"),email=v("p-email").toLowerCase();
+ if(!name||!v("p-role")){st.textContent="Enter a name and a role.";return}if(!o.length){st.textContent="Choose at least one organisation.";return}
+ const same=people.find(p=>p.id!=editing&&p.email==email);if(same){st.textContent=same.name+" is already on the list. Use Edit to add another organisation.";return}
+ const d={name,role:v("p-role"),email,orgs:o,leads:$("p-leads").checked,admin:$("p-admin").checked},id=editing;saving=true;
+ if(await write(()=>(async()=>{const o=await api("savePerson",{person:{...(id?people.find(p=>p.id==id):{}),...d,id:id||""}});form(null);keepP(o.person)})(),st,id?"Changes saved.":name+" added. After onboarding, press Give login details against their name."))form(null);saving=false};
+$("of").onsubmit=async e=>{e.preventDefault();const n=$("o-name").value.trim();if(!n)return;if(orgs.some(o=>o.name.toLowerCase()==n.toLowerCase())){$("ost").textContent="That organisation is already on the list.";return}
+ if(await write(()=>api("saveOrg",{name:n}).then(keepO),$("ost"),n+" added."))$("o-name").value=""};
+/* Sign in */
+const K="cc-token",remember=t=>{try{t?sessionStorage.setItem(K,t):sessionStorage.removeItem(K)}catch{}};
+function leave(m){token="";remember("");Object.values(wait).forEach(clearTimeout);db=[];leads=null;people=[];orgs=[];cur=null;$("app").hidden=true;$("login").hidden=false;$("l-code").value="";$("lst").textContent=m||""}
+async function load(){const o=await api("load");me=o.me;orgs=o.orgs.sort(byName);people=o.people.sort(byName);db=o.clients.map(wrap).sort((a,b)=>b.at-a.at);if(!rec())cur=db[0]?.id;
+ $("staff").replaceChildren(...o.staff.map(n=>{const x=el("option");x.value=n;return x}));$("mename").textContent="Signed in as "+me.name;$("v-admin").hidden=!me.admin;$("dfside").hidden=!me.leads;$("login").hidden=true;$("app").hidden=false;show();if(me.admin){form(null);synced()}if(me.leads&&!leads)connect()}
+$("login").onsubmit=async e=>{e.preventDefault();$("l-go").disabled=true;$("lst").textContent="Signing in...";
+ try{const o=await run("login",$("l-email").value,$("l-code").value);if(!o.ok)throw{message:o.error};token=o.ok.token;remember(token);await load();$("l-code").value="";$("lst").textContent="";view(false)}catch(x){$("lst").textContent=x.message}$("l-go").disabled=false};
+$("out").onclick=async()=>{const bad=db.filter(r=>r.dirty);for(const r of bad)await push(r);if(db.some(r=>r.dirty)){$("mename").textContent="Some changes are not saved yet. Refresh the list, or try again.";return}api("logout").catch(()=>{});leave("You are signed out.")};
+$("reload").onclick=async()=>{for(const r of db.filter(r=>r.dirty))await push(r);$("st").textContent="Refreshing...";try{await load();$("st").textContent="The list is up to date."}catch(e){$("st").textContent=e.message}};
+$("c-org").onchange=e=>{rec().org=e.target.value;save()};
+addEventListener("beforeunload",e=>{if(db.some(r=>r.dirty))e.preventDefault()});
+try{token=sessionStorage.getItem(K)||""}catch{}
+if(token){$("lst").textContent="Opening...";load().then(()=>view(false)).catch(e=>leave(e.message))}
+}
+</script></body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Clarity Compass team desk</title>
+<meta name="claude:search" content="Internal desk for a career guidance team. Paste a client's check-in message to get a call brief: main problem, who decides and pays, which offer to discuss, how soon to call and what to ask. Holds call notes and a client list. White page with olive green and amber. Also called a discovery call sheet or lead qualifier.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--g:#233D00;--a:#FDBA31;--line:#c9d0c0;--soft:#f3f6ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#111;font:16px/1.55 Lexend,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--g);line-height:1.15;margin:0 0 12px}h1{font-size:32px;overflow-wrap:anywhere}h2{font-size:22px}h3{font-size:17px}
+button,input,select,textarea{font:16px/1.4 Lexend,Verdana,sans-serif;min-height:44px;border-radius:7px;border:2px solid #7d8772;padding:9px 12px;background:#fff;color:#111}
+input,select,textarea{width:100%}textarea{min-height:84px}button{cursor:pointer;border-color:var(--g);color:var(--g);font-weight:600}button:hover{background:var(--soft)}
+.p{background:var(--g);color:#fff}.p:hover{background:var(--a);color:#111}:focus-visible{outline:4px solid var(--a);outline-offset:2px}[hidden]{display:none!important}
+label{display:block;font-weight:600;font-size:15px}label>*{margin-top:4px;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}aside{background:var(--soft);padding:22px 18px}main{padding:26px max(3vw,16px) 60px;max-width:1040px}
+aside button{width:100%;margin-top:8px}#list button{text-align:left;border-color:transparent;background:none;font-weight:400;color:#111}#list button:hover{border-color:var(--g)}#list [aria-current=true]{background:#fff;border-color:var(--g)}#list b{display:block;overflow-wrap:anywhere}#list{margin:18px 0}
+@media(max-width:760px){#app{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="app"><aside><h2>Clarity Compass team desk</h2><p style="font-size:14px;margin:0 0 14px">Internal use only. Do not send this page to clients.</p>
+<label for="paste">Paste the client's WhatsApp message</label><textarea id="paste"></textarea><button class="p" id="add">Make the call brief</button><button id="blank">Start blank, for a phone caller</button><p id="st" role="status" style="font-size:14px"></p>
+<label for="find">Find a client</label><input id="find" type="search"><div id="list"></div>
+<button id="copyall">Copy all clients for a sheet</button><p style="font-size:14px">Records are saved only in this browser. Copy them to your CRM or sheet after every call.</p></aside>
+<style>
+#brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:18px 0 28px}#brief>div{padding:18px;border:2px solid var(--line);border-radius:8px}#brief>div:first-child{background:var(--g);color:#fff;border-color:var(--g)}#brief>div:first-child h3{color:var(--a)}#brief p{margin:0 0 8px;overflow-wrap:anywhere}#brief p:last-child{margin:0}.big{font-size:20px;font-weight:700;line-height:1.3}
+.flag{background:#fff1cf;padding:12px 14px;border-radius:7px;margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:28px;align-items:end}.w{grid-column:1/-1}#ask li{margin-bottom:9px}section{margin-bottom:28px}.row{display:flex;gap:10px;flex-wrap:wrap}summary{cursor:pointer;font-weight:600;color:var(--g);padding:10px 0;min-height:44px}
+@media(max-width:560px){#brief{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="main"><p id="none">No clients yet. Paste a check-in message, or start blank for a phone caller.</p><div id="rec" hidden><h1 id="nm"></h1><p id="sub" style="margin:0"></p><div id="brief"></div>
+<section id="flags"></section><section><h2>Ask on the call</h2><ol id="ask"></ol></section>
+<section><h2>Your notes from the call</h2><div class="grid" id="notes"></div></section>
+<details id="ans"><summary>See or correct the client's answers</summary><div class="grid" id="answers"></div></details>
+<div class="row"><button class="p" id="copy1">Copy this client's brief</button><button id="del">Delete this client</button></div><p id="st2" role="status"></p></div></main></div>
+<script>
+{
+const Q={
+who:["Who is filling this in?",["The student","A parent or guardian","Student and parent together"]],
+stage:["Where is the student now?",["Class 9 or 10","Class 11 or 12","In college","Finished college"]],
+need:["Which one is closest to your main question?",["Choosing a stream or subjects","Choosing a course or college","Too many options, and we cannot decide","We do not know what would suit the student","Whether to study abroad","The present course does not feel right","Getting ready for a job"]],
+why:["Why are you looking at this now?",["Results or admissions are close","We see it differently at home","A form or fee is due soon","An earlier choice did not work out","No hurry, we want to plan early"]],
+s1:["Can name two or three careers that would suit"],
+s2:["Knows own strengths, with examples"],
+s3:["Knows the next step"],
+s4:["Home broadly agrees on the direction"],
+s5:["Education spending discussed at home"],
+s6:["Decision is causing worry or arguments"],
+decide:["Who will take the final decision?",["The student","Mother","Father","Both parents","The whole family together","Another relative or sponsor"]],
+pay:["If you take up paid guidance later, who would pay for it?",["Parents","The student","Parents and student together","Another relative or sponsor","We have not discussed it"]],
+when:["By when do you need to decide?",["Within a month","In 1 to 3 months","In 3 to 12 months","More than a year away","Not sure"]],
+tried:["What have you tried so far?",["Nothing yet","Friends, relatives or the internet","A teacher or school counsellor","A paid counsellor or consultant","A career test"]],
+want:["What would help you most?",["A clear picture of the student's strengths","A shortlist of careers that suit","A written plan we can follow","Someone to guide us for some months","Help to reach agreement at home"]],
+open:["If the first call is useful, how would you feel about a paid assessment?",["Open to it","I would like to know the cost first","We would have to discuss it at home","We want only free guidance for now"]],
+join:["Who can join the first call?",["Student and parent","Parent only","Student only"]]
+};
+const KEYS=Object.keys(Q),SC=["s1","s2","s3","s4","s5","s6"];
+const encode=a=>"CC1-"+KEYS.map(k=>a[k]||0).join("");
+const label=(k,a)=>a[k]?(SC.includes(k)?a[k]+" of 5":Q[k][1][a[k]-1]):"Not answered";
+
+const KEY="cc-desk-v1",$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const OFFERS=["Compass Core, ₹8,000 + GST","Compass Pro, ₹14,500 + GST","Single assessment and session, ₹5,500 + GST","No paid offer yet"],CALL=["Call within 24 hours","Call this week","Nurture, no sales call yet"];
+const TX={name:"Name",city:"City",words:"In their words",hope:"What would make the call worthwhile"};
+const N={real:["The real problem, in one sentence","t"],said:["Their exact words worth remembering","t"],decider:["Decision maker confirmed","i"],budget:["Comfort with spending","i"],objection:["What is holding them back","i"],offer:["Offer you will discuss",OFFERS],ready:["When to act",CALL],owner:["Who will follow up","i"],next:["Next step","i"],date:["Next step date","d"]};
+const sample={id:"sample",at:Date.now(),t:{name:"Sample client: Meena",city:"Coimbatore",words:"My son scored well in Class 10 but he keeps changing his mind. His father wants engineering.",hope:"A clear answer on which stream"},a:{who:2,stage:1,need:1,why:2,s1:2,s2:3,s3:2,s4:2,s5:3,s6:4,decide:4,pay:1,when:2,tried:2,want:5,open:2,join:1},n:{}};
+let db=[sample],cur="sample";
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.db)){db=d.db;cur=d.cur}}catch{}
+let sv=true;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({db,cur}))}catch{if(sv)$("st").textContent="This browser is not saving records. Copy the brief before you close.";sv=false}};
+const rec=()=>db.find(r=>r.id===cur);
+function judge(a){
+ const have=KEYS.filter(k=>a[k]).length,minor=a.stage&&a.stage<3;
+ let offer,why;
+ if(!a.want||!a.open)offer=null,why="Ask what would help most, and how they feel about a paid step.";
+ else if(a.open==4)offer=3,why="They want only free guidance now. Give one useful answer and stay in touch.";
+ else if(a.want==4)offer=1,why="They asked for guidance over some months, and Pro has the six-month follow-through.";
+ else if(a.want==1)offer=2,why="They want to understand strengths. One assessment and a session answers that. Move to Core only if they also need a written plan.";
+ else offer=0,why=["","","They want a shortlist of careers. Core has the assessment, report and debrief that lead to one.","They want a written plan, and Core ends in one.","","They need to agree at home. The Core debrief puts student and parents in one conversation."][a.want];
+ const parts=[a.when,a.open,a.join,a.why,a.s1,a.s2,a.s3];let ready=null,pts=0;
+ if(parts.every(Boolean)){const gap=5-(a.s1+a.s2+a.s3)/3;
+  pts=[3,3,2,0,1][a.when-1]+[3,2,1,0][a.open-1]+(a.join==1?2:a.join==2?1:minor?0:2)+(a.why==5?0:1)+(gap>=2.5?2:gap>=1.5?1:0);
+  ready=a.open==4?2:pts>=8?0:pts>=5?1:2}
+ const f=[];
+ if(minor&&a.who==1)f.push("A school student filled this in alone. Speak to the parent before anything else.");
+ if(a.s6>=4)f.push("They report worry or arguments at home. Begin with how the student is doing, and leave fees for later. If the student sounds unwell or unsafe, stop the sales conversation and involve the parent and a qualified professional.");
+ if(a.join==3&&[2,3,4,5,6].includes(a.decide))f.push("The person who decides is not joining. Fix a time when they can.");
+ if(a.join==2)f.push("The student is not joining. You will hear only one side.");
+ if(a.decide==6||a.pay==4)f.push("A relative or sponsor has a say. Find out who, and what they expect.");
+ if(a.s4<=2||a.why==2)f.push("The family does not agree yet. Do not take sides on the first call.");
+ if(a.pay==5||a.s5<=2)f.push("Money has not been discussed at home. Let them discuss it before you ask for a decision.");
+ if(a.why==3)f.push("A form or fee is due soon. Get the exact date first.");
+ if(a.tried==4)f.push("They have paid for guidance before. Find out what disappointed them before describing yours.");
+ if(a.tried==5)f.push("They have taken a career test. Ask to see that report before proposing another.");
+ const q=[];
+ q.push({1:"Which streams are you choosing between, and what does each one mean to you?",2:"Which courses or colleges are on your list, and who added each one?",3:"If you had to remove half of the options today, which would go first?",4:"When does the student lose track of time? What were they doing?",5:"What do you hope to get abroad that you cannot get here?",6:"When did the present course begin to feel wrong? What happened?",7:"Which job would you apply for this week, and what stops you?"}[a.need]||"What made you contact us now?");
+ if(a.s4<=3)q.push("How would each person at home describe the right choice?");
+ if(a.why==4)q.push("How was the earlier choice made? Who was in the room?");
+ if(a.s2<=3)q.push("Tell me about something the student did well without being asked.");
+ if(a.tried>1)q.push("What helped in what you tried, and what did not?");
+ q.push("If nothing changes in six months, what worries you most?","Besides the people on this call, who else should be comfortable with the decision?");
+ if(a.open==2)q.push("They asked about cost. State the fee plainly, then stop and let them respond.");
+ return{have,offer,why,ready,pts,f,q}}
+function brief(){const r=rec(),a=r.a,j=judge(a),n=r.n;
+ $("nm").textContent=r.t.name||"New client";$("sub").textContent=[r.t.city,a.stage&&label("stage",a),a.who&&"Filled in by: "+label("who",a),new Date(r.at).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})].filter(Boolean).join(" · ");
+ $("brief").innerHTML=`<div><h3>Their problem</h3><p class="big">${a.need?label("need",a):"Not known yet"}</p><p>${esc(r.t.words)}</p><p>Why now: ${label("why",a)}</p></div><div><h3>Who decides and pays</h3><p class="big">${a.decide?label("decide",a):"Not known yet"}</p><p>Pays: ${label("pay",a)}</p><p>Joining the call: ${label("join",a)}</p><p>Agreement at home: ${label("s4",a)}</p></div><div><h3>Offer to discuss</h3><p class="big">${j.offer==null?"Not known yet":OFFERS[j.offer]}</p><p>${j.why}</p></div><div><h3>How ready they are</h3><p class="big">${j.ready==null?"Not known yet":CALL[j.ready]}</p><p>${j.ready==null?"Fill in timing, paid step, who joins, why now and the first three statements.":`${j.pts} of 11 points. Decide by: ${label("when",a)}. Paid step: ${label("open",a)}.`}</p></div>`;
+ $("flags").hidden=!j.f.length;$("flags").innerHTML="<h2>Take care</h2>"+j.f.map(x=>`<p class="flag">${x}</p>`).join("");
+ $("ask").innerHTML=j.q.map(x=>`<li>${x}</li>`).join("")}
+function show(){const r=rec();$("none").hidden=!!r;$("rec").hidden=!r;list();if(!r)return;brief();
+ $("notes").innerHTML=Object.entries(N).map(([k,[l,t]])=>{const v=esc(r.n[k]||"");return`<label class="${t=="t"?"w":""}">${l}`+(t=="t"?`<textarea id="n-${k}">${v}</textarea>`:Array.isArray(t)?`<select id="n-${k}"><option value="">Not decided</option>${t.map(o=>`<option ${o==r.n[k]?"selected":""}>${o}</option>`).join("")}</select>`:`<input id="n-${k}" type="${t=="d"?"date":"text"}" value="${v}">`)+"</label>"}).join("");
+ $("answers").innerHTML=Object.entries(TX).map(([k,l])=>`<label>${l}<input id="t-${k}" value="${esc(r.t[k])}"></label>`).join("")+KEYS.map(k=>`<label>${Q[k][0]}<select id="a-${k}"><option value="0">Not answered</option>${(Q[k][1]||["1, not true","2","3","4","5, very true"]).map((o,i)=>`<option value="${i+1}" ${r.a[k]==i+1?"selected":""}>${o}</option>`).join("")}</select></label>`).join("")}
+function list(){const f=$("find").value.toLowerCase();$("list").innerHTML=db.filter(r=>(r.t.name+" "+r.t.city).toLowerCase().includes(f)).map(r=>{const j=judge(r.a);return`<button data-id="${esc(r.id)}" aria-current="${r.id===cur}"><b>${esc(r.t.name||"New client")}</b>${esc(r.n.ready||(j.ready==null?"Answers incomplete":CALL[j.ready]))}</button>`}).join("")}
+function add(t,a){const r={id:"c"+Date.now()+Math.random().toString(36).slice(2,6),at:Date.now(),t,a,n:{}};db.unshift(r);cur=r.id;save();show();$("ans").open=!KEYS.some(k=>a[k])}
+$("add").onclick=()=>{const m=$("paste").value,c=m.match(/CC1-(\d{17})(?!\d)/);if(!c){$("st").textContent="No check-in code found. Paste the whole message, including the last line that has CC1.";return}
+ const a={};let bad=false;KEYS.forEach((k,i)=>{const v=+c[1][i];if(v>(Q[k][1]?Q[k][1].length:5))bad=true;else if(v)a[k]=v});if(bad){$("st").textContent="The code looks altered. Ask the client to copy the message again.";return}
+ const g=l=>(m.match(new RegExp("^[ \\t]*"+l+":[ \\t]*(.*)$","m"))||["",""])[1].trim();
+ $("paste").value="";$("st").textContent="Brief ready.";add({name:g("Name"),city:g("City"),words:g("In my words"),hope:g("For the call")},a)};
+$("blank").onclick=()=>{add({name:"",city:"",words:"",hope:""},{});$("ans").scrollIntoView();$("t-name").focus()};
+$("list").onclick=e=>{const b=e.target.closest("button");if(b){cur=b.dataset.id;arm=0;$("del").textContent="Delete this client";$("st2").textContent="";save();show();$("main").scrollIntoView()}};
+$("find").oninput=list;
+$("rec").addEventListener("input",e=>{const[p,k]=e.target.id.split("-"),r=rec(),v=e.target.value;if(p=="n")r.n[k]=v;else if(p=="t")r.t[k]=v;else if(p=="a"){if(+v)r.a[k]=+v;else delete r.a[k]}else return;save();brief();list()});
+const cols=r=>{const j=judge(r.a);return[["Date",new Date(r.at).toLocaleDateString("en-IN")],...Object.entries(TX).map(([k,l])=>[l,r.t[k]]),...KEYS.map(k=>[Q[k][0],label(k,r.a)]),["Suggested offer",j.offer==null?"":OFFERS[j.offer]],["Suggested action",j.ready==null?"":CALL[j.ready]],...Object.entries(N).map(([k,[l]])=>[l,r.n[k]||""])]};
+const cell=s=>{s=String(s??"").replace(/\s+/g," ").trim();return/^[=+\-@]/.test(s)?"'"+s:s};
+async function copy(t,el,ok){try{await navigator.clipboard.writeText(t);el.textContent=ok}catch{el.textContent="This browser did not allow copying."}}
+$("copyall").onclick=()=>{const d=db.filter(r=>r.id!="sample");if(!d.length){$("st").textContent="There is only the sample client so far.";return}
+ copy([cols(d[0]).map(c=>c[0]).join("\t"),...d.map(r=>cols(r).map(c=>cell(c[1])).join("\t"))].join("\n"),$("st"),"Copied. Paste into the first cell of a sheet.")};
+$("copy1").onclick=()=>{const r=rec(),j=judge(r.a);copy(cols(r).filter(c=>c[1]).map(c=>c.join(": ")).join("\n")+"\nTake care: "+(j.f.join(" ")||"Nothing flagged"),$("st2"),"Copied.")};
+let arm=0;$("del").onclick=()=>{if(!arm){arm=1;$("del").textContent="Press again to delete for good";return}arm=0;$("del").textContent="Delete this client";db=db.filter(r=>r.id!==cur);cur=db[0]?.id;save();show()};
+show();
+}
+</script></body></html>
