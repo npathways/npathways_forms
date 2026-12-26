@@ -573,9 +573,9 @@ export default function CheckIn() {
                 This is what we heard
               </h2>
             </div>
-            {(editNotice || sheetStatus) && (
+            {editNotice && (
               <p role="status" style={{ fontWeight: 600, margin: "0 0 12px" }}>
-                {[editNotice, sheetStatus].filter(Boolean).join(" ")}
+                {editNotice}
               </p>
             )}
             <div id="heard" className="done-reveal">
@@ -700,11 +700,6 @@ export default function CheckIn() {
                 We have saved your responses. Our team will review them and reach out to you for
                 your first call.
               </p>
-              {sheetStatus && (
-                <p role="status" style={{ fontWeight: 600 }}>
-                  {sheetStatus}
-                </p>
-              )}
             </div>
             <div className="nav-equal done-reveal-3">
               <a
