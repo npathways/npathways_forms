@@ -101,7 +101,8 @@ function submitCheckIn(d) {
         var v = Number(d.a && d.a[k]);
         if (v >= 1 && v <= 7 && v % 1 === 0) a[k] = v;
       });
-      syncFormSheet_({ id: id, at: at, org: '', t: t, a: a, n: {}, by: 'Check-in form' });
+      var report = pick_(d.report, ['start', 'talk', 'offer', 'ready', 'flags'], 2000);
+      syncFormSheet_({ id: id, at: at, org: '', t: t, a: a, n: {}, report: report, by: 'Check-in form' });
       SpreadsheetApp.flush();
       return { ok: { id: id } };
     } finally {
@@ -546,7 +547,7 @@ var FORM_COLUMNS_ = [
 
 var FORM_HEADERS_ = FORM_COLUMNS_.map(function (col) {
   return col.label;
-}).concat(['Client ID', 'Updated']);
+}).concat(['Where to Start', 'Talk About at Home', 'Suggested Offer', 'Readiness', 'Take Care Flags', 'Client ID', 'Updated']);
 var FORM_ID_COL_ = FORM_HEADERS_.length - 1;
 
 function formSheet_() {
@@ -576,7 +577,7 @@ function formRowOf_(s, id) {
 }
 
 function answerValue_(key, val) {
-  if (!val) return '';
+  if (!val) return 'To discuss on the call';
   var q = FORM_QMAP_[key];
   if (!q) return '';
   return q[2] ? q[2][val - 1] || '' : val;
@@ -584,10 +585,23 @@ function answerValue_(key, val) {
 
 function syncFormSheet_(c) {
   var s = formSheet_();
+  var rpt = c.report || {};
   var rowVals = FORM_COLUMNS_.map(function (col) {
-    if (col.text) return cell_((c.t && c.t[col.key]) || '');
+    if (col.text) {
+      var tv = (c.t && c.t[col.key]) || '';
+      if (!tv && (col.key === 'words' || col.key === 'hope')) return 'To discuss on the call';
+      return cell_(tv);
+    }
     return cell_(answerValue_(col.key, c.a && c.a[col.key]));
-  }).concat([c.id, new Date()]);
+  }).concat([
+    cell_(rpt.start || ''),
+    cell_(rpt.talk || ''),
+    cell_(rpt.offer || (c.n && c.n.offer) || ''),
+    cell_(rpt.ready || (c.n && c.n.ready) || ''),
+    cell_(rpt.flags || ''),
+    c.id,
+    new Date(),
+  ]);
   var row = formRowOf_(s, c.id) || s.getLastRow() + 1;
   if (row > s.getMaxRows()) s.insertRowAfter(s.getMaxRows());
   s.getRange(row, 1, 1, rowVals.length).setValues([rowVals]);

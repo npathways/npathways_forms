@@ -1,14 +1,19 @@
 .cc-checkin {
-  --g: #111;
+  color-scheme: light only;
+  --g: #141416;
   --a: #fdba31;
-  --line: #ccc;
-  --soft: #f5f5f5;
-  color-scheme: light;
+  --ink: #141416;
+  --soft: #55555d;
+  --line: #d6d6db;
+  --tint: #f5f5f6;
+  --bad: #a3260b;
+  --sh: 3px 4px 0 #141416;
+  --hand: "Patrick Hand", "Comic Sans MS", cursive;
   background: #fff;
-  color: #111;
+  color: var(--ink);
   font: 17px/1.6 Lexend, Verdana, sans-serif;
-  min-height: 100vh;
   overflow-x: clip;
+  min-height: 100vh;
 }
 
 .cc-checkin *,
@@ -19,304 +24,666 @@
 }
 
 .cc-checkin h1,
-.cc-checkin h2 {
+.cc-checkin h2,
+.cc-checkin h3 {
   color: var(--g);
-  line-height: 1.12;
-  margin: 0 0 16px;
-  font-weight: 700;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .cc-checkin h1 {
-  font-size: clamp(34px, 6vw, 52px);
+  font-size: clamp(30px, 4.4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .cc-checkin h2 {
-  font-size: clamp(26px, 4vw, 34px);
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 800;
 }
 
-.cc-checkin header,
-.cc-checkin main,
-.cc-checkin footer {
-  max-width: 1080px;
-  margin: auto;
-  padding: 20px max(5vw, 16px);
-}
-
-.cc-checkin header {
-  font-weight: 700;
-  color: var(--g);
+.cc-checkin h3 {
   font-size: 19px;
+  font-weight: 700;
 }
 
-.cc-checkin .brand-logo {
-  height: clamp(80px, 10vw, 110px);
-  width: auto;
-  display: block;
-}
-
-.cc-checkin footer {
-  font-size: 14px;
-  color: #444;
-}
-
-.cc-checkin button,
-.cc-checkin .cta {
-  font: 600 17px/1.3 Lexend, Verdana, sans-serif;
-  min-height: 50px;
-  padding: 13px 24px;
-  border-radius: 8px;
-  border: 2px solid var(--g);
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-}
-
-.cc-checkin .p {
-  background: var(--g);
-  color: #fff;
-}
-
-.cc-checkin .p:hover {
-  background: var(--a);
-  color: #111;
-}
-
-.cc-checkin .s {
-  background: #fff;
-  color: var(--g);
-}
-
-.cc-checkin .s:hover {
-  background: var(--soft);
-}
-
-.cc-checkin :focus-visible {
-  outline: 4px solid var(--a);
-  outline-offset: 2px;
+.cc-checkin p {
+  margin: 0 0 10px;
+  max-width: 62ch;
 }
 
 .cc-checkin a {
   color: var(--g);
 }
 
-.cc-checkin #intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 40px;
+.cc-checkin mark {
+  background: var(--a);
+  color: var(--ink);
+  padding: 0 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.cc-checkin .w {
+  max-width: 1160px;
+  margin: auto;
+  padding-inline: max(16px, 3vw);
+}
+
+.cc-checkin .s {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.cc-checkin .hand {
+  font-family: var(--hand);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.cc-checkin .tag {
+  display: inline-flex;
+  gap: 8px;
   align-items: center;
-  min-height: 68vh;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 14px;
+  background: #fff;
 }
 
-.cc-checkin #intro svg {
+.cc-checkin button,
+.cc-checkin .btn {
+  font: 600 16px/1.3 Lexend, Verdana, sans-serif;
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 2px solid var(--g);
+  background: #fff;
+  color: var(--g);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: var(--sh);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.cc-checkin button:active,
+.cc-checkin .btn:active {
+  transform: translate(3px, 4px);
+  box-shadow: none;
+}
+
+.cc-checkin button:hover,
+.cc-checkin .btn:hover {
+  background: var(--tint);
+}
+
+.cc-checkin .pri {
+  background: var(--g);
+  color: #fff;
+}
+
+.cc-checkin .pri:hover {
+  background: var(--a);
+  border-color: var(--a);
+  color: var(--ink);
+}
+
+.cc-checkin .lnk {
+  border: 0;
+  box-shadow: none;
+  padding: 10px 4px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 44px;
+  background: transparent;
+}
+
+.cc-checkin .lnk:hover {
+  background: none;
+  text-decoration-thickness: 3px;
+}
+
+.cc-checkin :focus-visible {
+  outline: 3px solid var(--a);
+  outline-offset: 3px;
+}
+
+.cc-checkin h2:focus,
+.cc-checkin h1:focus {
+  outline: 0;
+}
+
+.cc-checkin .err {
+  color: var(--bad);
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.cc-checkin header {
+  padding-block: 10px 4px;
+}
+
+.cc-checkin header .in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.cc-checkin header img {
+  display: block;
+  width: 124px;
+  height: auto;
+}
+
+.cc-checkin header .tag {
+  border: 1.5px solid var(--line);
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+  color: var(--soft);
+  background: var(--tint);
+}
+
+.cc-checkin main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: clamp(14px, 2.2vw, 28px);
+  align-items: start;
+}
+
+.cc-checkin #side {
+  position: sticky;
+  top: 16px;
+}
+
+.cc-checkin #dial {
   width: 100%;
-  max-width: 430px;
-  justify-self: center;
+  max-width: 340px;
+  display: block;
+  margin: auto;
 }
 
-.cc-checkin #intro p {
-  max-width: 34em;
+.cc-checkin #where {
+  text-align: center;
+  margin: 8px auto 0;
 }
 
-@media (max-width: 640px) {
-  .cc-checkin #intro {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-  .cc-checkin #intro svg {
-    max-width: 230px;
-    order: -1;
-  }
+.cc-checkin #dial .nd {
+  transform-box: view-box;
+  transform-origin: 200px 200px;
+  transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
 }
 
-.cc-checkin #wiz,
-.cc-checkin #done {
-  max-width: 760px;
+.cc-checkin #dial .q {
+  fill: #fff;
+  transition: fill 0.4s;
+}
+
+.cc-checkin #dial .q.now {
+  fill: #fff3d6;
+}
+
+.cc-checkin #dial .q.ok {
+  fill: var(--a);
 }
 
 .cc-checkin #bar {
   height: 10px;
-  background: var(--soft);
-  border-radius: 5px;
-  margin: 4px 0 28px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  margin: 0 0 18px;
+  overflow: hidden;
 }
 
 .cc-checkin #bar i {
   display: block;
   height: 100%;
   background: var(--a);
-  border-radius: 5px;
   transition: width 0.3s;
 }
 
-.cc-checkin fieldset {
-  border: 0;
-  padding: 0;
-  margin: 0 0 34px;
+.cc-checkin #count {
+  margin: 0 0 8px;
 }
 
-.cc-checkin legend,
-.cc-checkin .lab {
-  font-weight: 600;
-  font-size: 19px;
-  margin-bottom: 10px;
-  padding: 0;
+.cc-checkin #doo {
+  display: none;
+  width: 100%;
+  max-width: 340px;
+  margin: 10px auto 0;
+}
+
+.cc-checkin.intro #doo {
   display: block;
+}
+
+.cc-checkin.intro #where {
+  font-family: var(--hand);
+  font-size: 22px;
+}
+
+@media (max-width: 760px) {
+  .cc-checkin #doo {
+    display: none !important;
+  }
+  .cc-checkin header img {
+    width: 150px;
+  }
+  .cc-checkin main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-top: 16px;
+  }
+  .cc-checkin #side {
+    position: static;
+    order: -1;
+  }
+  .cc-checkin.q #side {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .cc-checkin.q #where {
+    text-align: left;
+    margin: 0;
+  }
+  .cc-checkin.q #dial text,
+  .cc-checkin.q #dial rect {
+    display: none;
+  }
+  .cc-checkin.q #dial {
+    margin: 0;
+  }
+  .cc-checkin.intro #dial {
+    max-width: 120px;
+    margin: 0;
+  }
+  .cc-checkin.intro #dial text,
+  .cc-checkin.intro #dial rect {
+    display: none;
+  }
+  .cc-checkin #intro .ask {
+    margin-top: 18px !important;
+  }
+  .cc-checkin.intro #where,
+  .cc-checkin.end #side {
+    display: none;
+  }
 }
 
 .cc-checkin .o {
   display: flex;
   gap: 12px;
   align-items: center;
-  border: 2px solid var(--line);
-  border-radius: 8px;
-  padding: 11px 14px;
-  margin-bottom: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 9px 12px;
+  min-height: 46px;
+  transition: box-shadow 0.12s;
+  font-size: 16px;
+  line-height: 1.35;
   cursor: pointer;
-  min-height: 50px;
+}
+
+.cc-checkin .os {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
 }
 
 .cc-checkin .o:hover {
-  border-color: var(--g);
-  background: var(--soft);
+  background: #fff8e8;
+  box-shadow: var(--sh);
 }
 
 .cc-checkin .o:has(:checked) {
-  border-color: var(--g);
   background: var(--g);
   color: #fff;
 }
 
 .cc-checkin input[type="radio"],
 .cc-checkin input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--a);
+  width: 22px;
+  height: 22px;
+  accent-color: var(--g);
   flex: none;
   margin: 0;
+}
+
+.cc-checkin .o :checked,
+.cc-checkin .sc :checked {
+  accent-color: var(--a);
+}
+
+.cc-checkin .o:has(:focus-visible),
+.cc-checkin .sc label:has(:focus-visible) {
+  outline: 3px solid var(--a);
+  outline-offset: 2px;
+}
+
+.cc-checkin fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.cc-checkin legend {
+  padding: 0;
+  width: 100%;
+}
+
+.cc-checkin .st {
+  margin: 16px 0 0;
+}
+
+.cc-checkin .st legend {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.35;
+  margin-bottom: 8px;
 }
 
 .cc-checkin .sc {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
 }
 
-.cc-checkin .sc .o {
-  flex-direction: column;
-  gap: 4px;
-  padding: 10px 4px;
-  margin: 0;
+.cc-checkin .sc label {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px 2px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cc-checkin .sc label:hover {
+  background: #fff8e8;
+  box-shadow: var(--sh);
+}
+
+.cc-checkin .sc label:has(:checked) {
+  background: var(--g);
+  border-color: var(--g);
+  color: #fff;
 }
 
 .cc-checkin .ends {
   display: flex;
   justify-content: space-between;
-  font-size: 14px;
-  color: #444;
   margin-top: 6px;
+}
+
+.cc-checkin .nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 18px 0 8px;
+}
+
+.cc-checkin .lab {
+  display: block;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.cc-checkin .f {
+  margin: 0 0 26px;
+}
+
+.cc-checkin .f .s {
+  margin: 0 0 6px;
 }
 
 .cc-checkin input[type="text"],
 .cc-checkin input[type="tel"],
 .cc-checkin textarea {
   width: 100%;
-  font: 17px/1.5 Lexend, Verdana, sans-serif;
-  border: 2px solid #555;
-  border-radius: 8px;
-  padding: 12px;
+  font: 19px/1.5 Lexend, Verdana, sans-serif;
+  border: 0;
+  border-bottom: 2px solid var(--g);
+  padding: 10px 0;
   background: #fff;
-  color: #111;
+  color: var(--ink);
+  min-height: 52px;
+  border-radius: 0;
 }
 
 .cc-checkin textarea {
-  min-height: 110px;
+  border: 2px solid var(--g);
+  padding: 12px;
+  min-height: 120px;
+  resize: vertical;
+  border-radius: 10px;
+  background: #fafafa;
 }
 
-.cc-checkin .f {
-  margin-bottom: 30px;
+.cc-checkin input[aria-invalid="true"] {
+  border-color: var(--bad);
 }
 
-.cc-checkin .hint {
-  font-size: 15px;
-  color: #444;
-  margin: -4px 0 10px;
+.cc-checkin #intro h1 {
+  margin-bottom: 12px;
 }
 
-.cc-checkin .err {
-  color: #000;
-  font-weight: 600;
-  margin: 0 0 8px;
+.cc-checkin #intro .ask {
+  margin-top: 16px;
+  font-size: 20px;
 }
 
-.cc-checkin .nav {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 10px 0 30px;
-}
-
-.cc-checkin .nav-center {
-  justify-content: center;
-}
-
-.cc-checkin .nav-equal {
+.cc-checkin .steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
-  margin: 10px 0 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
 }
 
-.cc-checkin .nav-equal button,
-.cc-checkin .nav-equal .cta {
-  width: 100%;
-  text-align: center;
+.cc-checkin .steps b {
+  display: block;
+  font: 400 20px/1.3 var(--hand);
 }
 
-.cc-checkin #heard {
-  background: var(--soft);
+@media (max-width: 560px) {
+  .cc-checkin .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .cc-checkin.q .nav {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    padding-block: 10px;
+    margin-bottom: 0;
+    border-top: 1px solid var(--line);
+  }
+  .cc-checkin .nav .pri {
+    flex: 1;
+  }
+}
+
+.cc-checkin #start {
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--sh);
   padding: 22px;
+  margin: 24px 0 34px;
+  display: grid;
+  gap: 18px;
+}
+
+.cc-checkin #start b {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.cc-checkin #start p {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.cc-checkin #start .us {
+  background: var(--a);
   border-radius: 8px;
-  margin: 0 0 28px;
+  padding: 14px 16px;
 }
 
-.cc-checkin #heard p:last-child {
-  margin-bottom: 0;
+.cc-checkin #start .us b {
+  color: var(--ink);
 }
 
-.cc-checkin #heard p:first-child {
-  margin-top: 0;
+.cc-checkin .leg {
+  border-top: 2px solid var(--g);
+  padding: 14px 0 20px;
+}
+
+.cc-checkin .leg > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cc-checkin .leg dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px 20px;
+}
+
+.cc-checkin .leg dt {
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.cc-checkin .leg dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.cc-checkin #talk {
+  padding-left: 24px;
+  margin: 16px 0 34px;
 }
 
 .cc-checkin #talk li {
   margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.cc-checkin #talk li::marker {
+  font-weight: 700;
+  color: var(--g);
+}
+
+.cc-checkin #book {
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 5px 6px 0 var(--ink);
+  padding: clamp(18px, 3vw, 34px);
+  outline: 1.5px dashed #b9b9c0;
+  outline-offset: -10px;
+  margin-top: 10px;
+}
+
+.cc-checkin #book .lab {
+  font: 400 23px/1.3 var(--hand);
+}
+
+.cc-checkin #stamp {
+  float: right;
+  width: 92px;
+  margin: 0 0 8px 14px;
+  transform: rotate(3deg);
+}
+
+.cc-checkin #book h2 {
+  margin-bottom: 12px;
+}
+
+.cc-checkin .c {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  cursor: pointer;
+  margin: 0 0 18px;
+}
+
+.cc-checkin .c input {
+  margin-top: 3px;
+}
+
+.cc-checkin details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--g);
+  padding: 10px 0;
+  min-height: 44px;
 }
 
 .cc-checkin pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font: 15px/1.6 Lexend, Verdana, sans-serif;
-  border: 2px solid var(--line);
-  border-radius: 8px;
+  background: var(--tint);
   padding: 16px;
+  margin: 0 0 16px;
+  border-radius: 10px;
 }
 
-.cc-checkin .c {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  margin-bottom: 18px;
-  cursor: pointer;
+.cc-checkin #after {
+  background: var(--a);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
 }
 
-.cc-checkin .c input {
-  margin-top: 4px;
+.cc-checkin #after h3 {
+  margin-bottom: 8px;
+}
+
+.cc-checkin footer {
+  border-top: 2px solid var(--ink);
+  padding-block: 12px 18px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.cc-checkin footer p {
+  margin: 0;
 }
 
 .cc-checkin .done-head {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .cc-checkin .done-head h2 {
@@ -324,8 +691,8 @@
 }
 
 .cc-checkin .done-badge {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   flex: none;
   animation: cc-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -334,6 +701,15 @@
   stroke-dasharray: 42;
   stroke-dashoffset: 42;
   animation: cc-draw 0.4s 0.18s ease-out forwards;
+}
+
+.cc-checkin .done-card {
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--sh);
+  padding: 22px;
+  background: var(--tint);
+  margin-bottom: 24px;
 }
 
 .cc-checkin .done-reveal {
@@ -348,18 +724,16 @@
   animation: cc-rise 0.42s 0.16s ease-out both;
 }
 
-.cc-checkin .edit-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin: 0 0 24px;
+.cc-checkin .nav-equal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 18px 0 8px;
 }
 
-.cc-checkin .edit-step {
-  font-size: 14px;
-  min-height: 38px;
-  padding: 6px 12px;
+.cc-checkin .nav-equal button,
+.cc-checkin .nav-equal .btn {
+  width: 100%;
 }
 
 @keyframes cc-pop {
