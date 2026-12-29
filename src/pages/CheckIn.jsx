@@ -31,7 +31,9 @@ const SCREENS = [
   [3, ["open"]],
 ];
 const END = SCREENS.length;
-const DONE = END + 1;
+const BOOK = END;
+const REPORT = END + 1;
+const DONE = END + 2;
 
 function newSubmissionId() {
   return "ci_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
@@ -265,7 +267,7 @@ export default function CheckIn() {
     if (curDir < 0) return false;
     return !SCREENS[idx + 1] || SCREENS[idx + 1][0] !== curDir;
   };
-  const fwd = (idx = i, isBack = back) => (isBack && isLastInDir(idx) ? END : idx + 1);
+  const fwd = (idx = i, isBack = back) => (isBack && isLastInDir(idx) ? REPORT : idx + 1);
 
   const go = (n, nextBack = back, nextAnswers = a, nextSubmitted = submitted) => {
     clearTimeout(timerRef.current);
@@ -276,9 +278,8 @@ export default function CheckIn() {
     setInvalidField("");
     if (n >= END) {
       setAfter(null);
-      setOk(false);
     }
-    if (n === END && nextSubmitted) {
+    if ((n === REPORT || n === DONE) && nextSubmitted) {
       syncToSheet(nextAnswers);
     }
     saveState(nextAnswers, n, submissionId, createdAt, nextSubmitted);
@@ -372,8 +373,14 @@ export default function CheckIn() {
     return false;
   };
 
-  const handleComplete = () => {
+  const handleBookNext = () => {
     if (!good()) return;
+    setSubmitted(true);
+    syncToSheet(a);
+    go(REPORT, false, a, true);
+  };
+
+  const handleComplete = () => {
     setSubmitted(true);
     syncToSheet(a);
     go(DONE, false, a, true);
@@ -438,7 +445,7 @@ export default function CheckIn() {
   };
 
   const d = i >= END ? 4 : SCREENS[i][0];
-  const modeClass = i ? (i < END ? "q" : "end") : "intro";
+  const modeClass = i ? (i >= DONE ? "complete" : i < END ? "q" : "end") : "intro";
   const sameDir = SCREENS.filter((s) => s[0] === d);
   const dirStep = SCREENS.slice(0, i + 1).filter((s) => s[0] === d).length;
 
@@ -463,10 +470,180 @@ export default function CheckIn() {
     </div>
   );
 
-  const renderSummary = () => {
-    const b = begin();
+  const renderBook = () => {
     const msg = buildMessage();
     const waHref = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    return (
+      <form
+        id="book"
+        noValidate
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleBookNext();
+        }}
+      >
+        <svg id="stamp" viewBox="0 0 92 84" aria-hidden="true">
+          <rect
+            x="3"
+            y="3"
+            width="86"
+            height="78"
+            fill="#fdba31"
+            stroke="#141416"
+            strokeWidth="2.5"
+            strokeDasharray="6 4"
+          />
+          <g fill="none" stroke="#141416" strokeWidth="2.5" strokeLinejoin="round">
+            <circle cx="46" cy="42" r="25" fill="#fff" />
+            <path d="M46 24 52 42H40Z" fill="#141416" />
+            <path d="M46 60 52 42H40Z" />
+          </g>
+        </svg>
+        <h2 id="hd" tabIndex={-1} ref={hdRef}>
+          Book your free first call
+        </h2>
+        <p style={{ clear: "both" }}>
+          Share your contact details to view your Clarity Compass report and book your call.
+        </p>
+        <p className="hand">Dear nPathways mentor,</p>
+
+        <div className="f">
+          <label className="lab" htmlFor="name">
+            What should we call you?
+          </label>
+          <p className="s">First name is enough.</p>
+          <input
+            type="text"
+            id="name"
+            maxLength={40}
+            autoComplete="given-name"
+            aria-invalid={invalidField === "name" ? "true" : undefined}
+            value={a.name || ""}
+            onChange={(e) => updateAnswer("name", e.target.value)}
+          />
+        </div>
+
+        <div className="f">
+          <label className="lab" htmlFor="phone">
+            {alone() ? "Your parent or guardian's WhatsApp number" : "Your WhatsApp number"}
+          </label>
+          <p className="s">
+            {alone() ? "As you are in school, we speak to a parent or guardian first. " : ""}
+            10-digit Indian mobile number.
+          </p>
+          <input
+            type="tel"
+            id="phone"
+            maxLength={18}
+            inputMode="tel"
+            autoComplete={alone() ? "off" : "tel-national"}
+            aria-invalid={invalidField === "phone" ? "true" : undefined}
+            value={a.phone || ""}
+            onChange={(e) => updateAnswer("phone", e.target.value)}
+          />
+        </div>
+
+        <div className="f">
+          <label className="lab" htmlFor="city">
+            Which town or city are you in?
+          </label>
+          <input
+            type="text"
+            id="city"
+            maxLength={40}
+            autoComplete="address-level2"
+            aria-invalid={invalidField === "city" ? "true" : undefined}
+            value={a.city || ""}
+            onChange={(e) => updateAnswer("city", e.target.value)}
+          />
+        </div>
+
+        <label className="c">
+          <input
+            type="checkbox"
+            id="ok"
+            checked={ok}
+            onChange={(e) => {
+              setOk(e.target.checked);
+              setEr("");
+              if (e.target.checked && clean(a.name) && normalizePhone() && clean(a.city)) {
+                syncToSheet(a);
+              }
+            }}
+          />
+          <span>
+            {school()
+              ? alone()
+                ? "My parent or guardian has read these answers and agrees that I may send them."
+                : "I am the student's parent or guardian, or my parent or guardian is here with me, and we agree to send these answers."
+              : "I am 18 or older, or my parent or guardian agrees that I may send these answers."}{" "}
+            nPathways Global may use them to prepare for our call and to contact us about it.
+            {CONFIG.PRIVACY_URL && (
+              <>
+                {" "}
+                <a href={CONFIG.PRIVACY_URL} target="_blank" rel="noopener noreferrer">
+                  Read the privacy policy
+                </a>
+                .
+              </>
+            )}
+          </span>
+        </label>
+
+        <details open={detailsOpen} onToggle={(e) => setDetailsOpen(e.currentTarget.open)}>
+          <summary>See the message we will receive</summary>
+          <p className="s">
+            The code at the end holds the options you chose, so you need not repeat them.
+          </p>
+          <pre id="msg">{msg}</pre>
+        </details>
+
+        <p className="err" id="er" role="alert">
+          {er}
+        </p>
+
+        <div className="nav">
+          <button type="button" id="bk" onClick={() => go(END - 1)}>
+            Back
+          </button>
+          <button type="submit" className="btn pri" id="continue">
+            Continue
+          </button>
+        </div>
+
+        {after && (
+          <div id="after" role="status">
+            <h3>{after.h}</h3>
+            <p style={{ margin: 0 }}>{after.p}</p>
+          </div>
+        )}
+
+        <div className="nav" style={{ marginTop: 18 }}>
+          <a
+            className="btn"
+            id="wa"
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleWhatsAppClick}
+          >
+            Book on WhatsApp
+          </a>
+        </div>
+
+        <p style={{ margin: "12px 0 0" }}>
+          WhatsApp not opening?{" "}
+          <button type="button" className="lnk" id="cp" onClick={handleCopy}>
+            Copy the message
+          </button>{" "}
+          and send it to <span style={{ whiteSpace: "nowrap" }}>{CONFIG.SHOWN_NUMBER}</span>.
+        </p>
+      </form>
+    );
+  };
+
+  const renderReport = () => {
+    const b = begin();
     const row = (k, lbl) => (
       <span style={{ display: "contents" }} key={k}>
         <dt>{lbl}</dt>
@@ -550,169 +727,14 @@ export default function CheckIn() {
           </ol>
         </section>
 
-        <form
-          id="book"
-          noValidate
-          onSubmit={(e) => {
-            e.preventDefault();
-            document.getElementById("wa")?.click();
-          }}
-        >
-          <svg id="stamp" viewBox="0 0 92 84" aria-hidden="true">
-            <rect
-              x="3"
-              y="3"
-              width="86"
-              height="78"
-              fill="#fdba31"
-              stroke="#141416"
-              strokeWidth="2.5"
-              strokeDasharray="6 4"
-            />
-            <g fill="none" stroke="#141416" strokeWidth="2.5" strokeLinejoin="round">
-              <circle cx="46" cy="42" r="25" fill="#fff" />
-              <path d="M46 24 52 42H40Z" fill="#141416" />
-              <path d="M46 60 52 42H40Z" />
-            </g>
-          </svg>
-          <h2>Book your free first call</h2>
-          <p style={{ clear: "both" }}>
-            Your message opens in WhatsApp. Press send there, and we will reply to fix a time.
-          </p>
-          <p className="hand">Dear nPathways mentor,</p>
-
-          <div className="f">
-            <label className="lab" htmlFor="name">
-              What should we call you?
-            </label>
-            <p className="s">First name is enough.</p>
-            <input
-              type="text"
-              id="name"
-              maxLength={40}
-              autoComplete="given-name"
-              aria-invalid={invalidField === "name" ? "true" : undefined}
-              value={a.name || ""}
-              onChange={(e) => updateAnswer("name", e.target.value)}
-            />
-          </div>
-
-          <div className="f">
-            <label className="lab" htmlFor="phone">
-              {alone() ? "Your parent or guardian's WhatsApp number" : "Your WhatsApp number"}
-            </label>
-            <p className="s">
-              {alone() ? "As you are in school, we speak to a parent or guardian first. " : ""}
-              10-digit Indian mobile number.
-            </p>
-            <input
-              type="tel"
-              id="phone"
-              maxLength={18}
-              inputMode="tel"
-              autoComplete={alone() ? "off" : "tel-national"}
-              aria-invalid={invalidField === "phone" ? "true" : undefined}
-              value={a.phone || ""}
-              onChange={(e) => updateAnswer("phone", e.target.value)}
-            />
-          </div>
-
-          <div className="f">
-            <label className="lab" htmlFor="city">
-              Which town or city are you in?
-            </label>
-            <input
-              type="text"
-              id="city"
-              maxLength={40}
-              autoComplete="address-level2"
-              aria-invalid={invalidField === "city" ? "true" : undefined}
-              value={a.city || ""}
-              onChange={(e) => updateAnswer("city", e.target.value)}
-            />
-          </div>
-
-          <label className="c">
-            <input
-              type="checkbox"
-              id="ok"
-              checked={ok}
-              onChange={(e) => {
-                setOk(e.target.checked);
-                setEr("");
-                if (e.target.checked && clean(a.name) && normalizePhone() && clean(a.city)) {
-                  syncToSheet(a);
-                }
-              }}
-            />
-            <span>
-              {school()
-                ? alone()
-                  ? "My parent or guardian has read these answers and agrees that I may send them."
-                  : "I am the student's parent or guardian, or my parent or guardian is here with me, and we agree to send these answers."
-                : "I am 18 or older, or my parent or guardian agrees that I may send these answers."}{" "}
-              nPathways Global may use them to prepare for our call and to contact us about it.
-              {CONFIG.PRIVACY_URL && (
-                <>
-                  {" "}
-                  <a href={CONFIG.PRIVACY_URL} target="_blank" rel="noopener noreferrer">
-                    Read the privacy policy
-                  </a>
-                  .
-                </>
-              )}
-            </span>
-          </label>
-
-          <details open={detailsOpen} onToggle={(e) => setDetailsOpen(e.currentTarget.open)}>
-            <summary>See the message we will receive</summary>
-            <p className="s">
-              The code at the end holds the options you chose, so you need not repeat them.
-            </p>
-            <pre id="msg">{msg}</pre>
-          </details>
-
-          <p className="err" id="er" role="alert">
-            {er}
-          </p>
-
-          <div className="nav">
-            <button type="button" id="bk" onClick={() => go(END - 1)}>
-              Back
-            </button>
-            <button type="button" className="btn pri" id="complete" onClick={handleComplete}>
-              Complete
-            </button>
-            <a
-              className="btn"
-              id="wa"
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleWhatsAppClick}
-            >
-              Book my free call on WhatsApp
-            </a>
-          </div>
-
-          {after && (
-            <div id="after" role="status">
-              <h3>{after.h}</h3>
-              <p style={{ margin: 0 }}>{after.p}</p>
-            </div>
-          )}
-
-          <p style={{ margin: "18px 0 0" }}>
-            WhatsApp not opening?{" "}
-            <button type="button" className="lnk" id="cp" onClick={handleCopy}>
-              Copy the message
-            </button>{" "}
-            and send it to <span style={{ whiteSpace: "nowrap" }}>{CONFIG.SHOWN_NUMBER}</span>.
-          </p>
-          <button type="button" className="lnk" id="cl" onClick={handleClear}>
-            Clear my answers from this device
+        <div className="nav">
+          <button type="button" id="bk" onClick={() => go(BOOK)}>
+            Back
           </button>
-        </form>
+          <button type="button" className="btn pri" id="complete" onClick={handleComplete}>
+            Complete
+          </button>
+        </div>
       </>
     );
   };
@@ -768,8 +790,8 @@ export default function CheckIn() {
               </p>
               <div className="nav" style={{ marginTop: 0 }}>
                 {back && (
-                  <button type="button" onClick={() => go(END)}>
-                    Back to summary
+                  <button type="button" onClick={() => go(REPORT)}>
+                    Back to report
                   </button>
                 )}
                 <button className="pri" type="submit">
@@ -875,30 +897,32 @@ export default function CheckIn() {
               </fieldset>
             )}
 
-            <p className="err" id="er" role="alert">
-              {er}
-            </p>
-            <div className="nav">
-              <button type="button" id="bk" onClick={() => go(i - 1)}>
-                Back
-              </button>
-              {back && !isLastInDir() && (
-                <button type="button" onClick={() => go(END)}>
-                  Back to summary
+            <div className="form-foot">
+              <p className="err" id="er" role="alert">
+                {er}
+              </p>
+              <div className="nav">
+                <button type="button" id="bk" onClick={() => go(i - 1)}>
+                  Back
                 </button>
-              )}
-              <button className="pri" type="submit">
-                {back && isLastInDir()
-                  ? "Back to summary"
-                  : i === END - 1
-                    ? "See my summary"
-                    : "Next"}
-              </button>
-              {(SKIP.includes(k) || k === "words") && (
-                <button type="button" className="lnk" id="sk" onClick={handleSkip}>
-                  Discuss this on the call
+                {back && !isLastInDir() && (
+                  <button type="button" onClick={() => go(REPORT)}>
+                    Back to report
+                  </button>
+                )}
+                <button className="pri" type="submit">
+                  {back && isLastInDir()
+                    ? "Back to report"
+                    : i === END - 1
+                      ? "Next"
+                      : "Next"}
                 </button>
-              )}
+                {(SKIP.includes(k) || k === "words") && (
+                  <button type="button" className="lnk" id="sk" onClick={handleSkip}>
+                    Discuss this on the call
+                  </button>
+                )}
+              </div>
             </div>
           </form>
         )}
@@ -948,11 +972,11 @@ export default function CheckIn() {
           <a className="btn pri" href={waHref} target="_blank" rel="noopener noreferrer">
             Book a call on WhatsApp
           </a>
-          <button type="button" onClick={() => go(END)}>
+          <button type="button" onClick={() => go(REPORT)}>
             Back to edit
           </button>
           <button type="button" id="cl" onClick={handleClear}>
-            Clear my answers from this device
+            Clear my answers
           </button>
         </div>
       </div>
@@ -987,9 +1011,16 @@ export default function CheckIn() {
 
       <main className="w">
         <div id="stage">
-          {i >= DONE ? renderComplete() : i >= END ? renderSummary() : renderQuestion()}
+          {i >= DONE
+            ? renderComplete()
+            : i === REPORT
+              ? renderReport()
+              : i === BOOK
+                ? renderBook()
+                : renderQuestion()}
         </div>
-        <aside id="side">
+        {i < DONE && (
+          <aside id="side">
           <svg
             ref={dialRef}
             id="dial"
@@ -1115,6 +1146,7 @@ export default function CheckIn() {
             )}
           </p>
         </aside>
+        )}
       </main>
 
       {!(i > 0 && i < END) && (

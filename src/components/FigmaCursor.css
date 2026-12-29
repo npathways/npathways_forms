@@ -1,0 +1,55 @@
+@media (hover: hover) and (pointer: fine) {
+  body.cc-custom-cursor,
+  body.cc-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+.cc-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.15s ease;
+}
+
+.cc-cursor.is-visible {
+  opacity: 1;
+}
+
+.cc-cursor svg {
+  display: none;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(1px 2px 2px rgba(20, 20, 22, 0.25));
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cc-cursor.mode-arrow .cc-svg-arrow {
+  display: block;
+  transform-origin: 4px 3px;
+}
+
+.cc-cursor.mode-hand .cc-svg-hand {
+  display: block;
+  transform-origin: 9px 2px;
+  margin: -1px 0 0 -6px;
+}
+
+.cc-cursor.mode-text .cc-svg-text {
+  display: block;
+  margin: -12px 0 0 -12px;
+}
+
+.cc-cursor.is-down svg {
+  transform: scale(0.9);
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cc-cursor {
+    display: none !important;
+  }
+}

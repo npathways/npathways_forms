@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import CheckIn from "./pages/CheckIn";
 import TeamDesk from "./pages/TeamDesk";
+import FigmaCursor from "./components/FigmaCursor";
 
 function isDeskRoute() {
   const path = window.location.pathname.replace(/\/+$/, "");
@@ -20,5 +21,10 @@ export default function App() {
     };
   }, []);
 
-  return desk ? <TeamDesk /> : <CheckIn />;
+  return (
+    <>
+      <FigmaCursor />
+      {desk ? <TeamDesk /> : <CheckIn />}
+    </>
+  );
 }
